@@ -11,6 +11,7 @@ from vaultpay_copilot.api.copilot import Copilot, connect_db
 from vaultpay_copilot.config import Settings
 from vaultpay_copilot.ingestion.chunker import parse_policy
 from vaultpay_copilot.ingestion.ingest import ingest_policies
+from vaultpay_copilot.rag.answers import ApprovedAnswer
 from vaultpay_copilot.rag.assistant import Reply
 from vaultpay_copilot.rag.llm import OllamaClient
 from vaultpay_copilot.rag.recorder import record
@@ -57,10 +58,15 @@ class FakeLlm:
         self.up = up
 
     def chat(self, system: str, user: str, schema: dict) -> str:
-        return json.dumps({"answerable": True, "answer": "Até R$ 5.000,00.", "source_ids": [1]})
+        return json.dumps({"answer_id": "R001"})
 
     def is_up(self) -> bool:
         return self.up
+
+
+LIBRARY = {
+    "R001": ApprovedAnswer("R001", "Até R$ 5.000,00.", (("politica-teste-api", 1),)),
+}
 
 
 @pytest.fixture
@@ -73,7 +79,7 @@ def indexed(conn, tmp_path: Path):
 
 def copilot_on(conn, embed=None, llm=None) -> Copilot:
     # nullcontext: o teste reaproveita a conexão do fixture, que desfaz tudo no fim.
-    return Copilot(lambda: nullcontext(conn), embed or FakeEmbed(), llm or FakeLlm(), 0.80)
+    return Copilot(lambda: nullcontext(conn), embed or FakeEmbed(), llm or FakeLlm(), 0.80, LIBRARY)
 
 
 def test_responde_grava_e_devolve_o_id_da_conversa(indexed):
@@ -85,6 +91,9 @@ def test_responde_grava_e_devolve_o_id_da_conversa(indexed):
     )
 
     assert reply.outcome == "answered"
+    # O texto entregue é o da biblioteca aprovada, não texto escrito pelo modelo.
+    assert reply.text == "Até R$ 5.000,00."
+    assert reply.prompt_version == "select-v1"
     assert [s.article for s in reply.sources] == ["Art. 1. Limites"]
     # A busca recebe a pergunta já mascarada.
     assert embed.calls == ["Limite? CPF [CPF]"]
@@ -118,7 +127,7 @@ def test_health_com_banco_fora_do_ar():
     def refuse():
         raise psycopg.OperationalError("connection refused")
 
-    copilot = Copilot(refuse, FakeEmbed(), FakeLlm(), 0.80)
+    copilot = Copilot(refuse, FakeEmbed(), FakeLlm(), 0.80, LIBRARY)
 
     assert copilot.health() == {"database": False, "llm": True}
 
