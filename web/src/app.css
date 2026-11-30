@@ -8,17 +8,17 @@ html, body, #root { height: 100%; }
 /* Barras de rolagem finas, sem trilho e sem setas, com a cor dos tokens (claro e escuro).
    O jeito padrão (Firefox) afina e colore, mas o Chrome e o Edge mantêm as setas nele;
    por isso, onde existe ::-webkit-scrollbar, a barra é desenhada por ele. */
-.sidebar, .chat__thread, .quick {
+.sidebar, .sidebar__scroll, .chat__thread, .quick {
   scrollbar-width: thin;
   scrollbar-color: var(--vp-border-input) transparent;
 }
 
 @supports selector(::-webkit-scrollbar) {
-  .sidebar, .chat__thread, .quick { scrollbar-width: auto; scrollbar-color: auto; }
-  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar { width: var(--vp-space-2); height: var(--vp-space-2); }
-  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar-track { background: transparent; }
-  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar-button { display: none; }
-  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar-thumb {
+  .sidebar, .sidebar__scroll, .chat__thread, .quick { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(.sidebar, .sidebar__scroll, .chat__thread, .quick)::-webkit-scrollbar { width: var(--vp-space-2); height: var(--vp-space-2); }
+  :is(.sidebar, .sidebar__scroll, .chat__thread, .quick)::-webkit-scrollbar-track { background: transparent; }
+  :is(.sidebar, .sidebar__scroll, .chat__thread, .quick)::-webkit-scrollbar-button { display: none; }
+  :is(.sidebar, .sidebar__scroll, .chat__thread, .quick)::-webkit-scrollbar-thumb {
     background: var(--vp-border-input);
     border-radius: var(--vp-radius-full);
   }
@@ -52,6 +52,13 @@ h1, h2, p { margin: 0; }
 .history-item__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .history-item__meta { font-size: var(--vp-text-xs); font-weight: var(--vp-weight-regular); }
 .brand__close { margin-left: auto; align-self: center; }
+/* Conversas e assuntos rolam aqui dentro; o rodapé fica sempre à vista. O espaço dos lados deixa
+   o contorno do foco aparecer inteiro. Em tela baixíssima, o menu todo rola (reserva). */
+.sidebar__scroll {
+  flex: 1 1 auto; min-height: var(--vp-space-16); overflow-y: auto;
+  display: grid; align-content: start; gap: var(--vp-space-4);
+  margin-inline: calc(-1 * var(--vp-space-1)); padding-inline: var(--vp-space-1);
+}
 .sidebar__footer { margin-top: auto; display: grid; gap: var(--vp-space-3); }
 .sidebar__foot { display: flex; align-items: center; gap: var(--vp-space-3); }
 .sidebar__foot .vp-btn { flex: none; }

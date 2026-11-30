@@ -54,47 +54,49 @@ export function Sidebar(props: Props) {
         Nova conversa
       </button>
 
-      {conversations.length > 0 && (
-        <nav aria-labelledby={`${id}-history`}>
-          <p className="sidebar__label" id={`${id}-history`}>
-            Conversas nesta aba
+      <div className="sidebar__scroll">
+        {conversations.length > 0 && (
+          <nav aria-labelledby={`${id}-history`}>
+            <p className="sidebar__label" id={`${id}-history`}>
+              Conversas nesta aba
+            </p>
+            {conversations.map((c) => (
+              <button
+                key={c.id}
+                className="vp-nav-item history-item"
+                type="button"
+                aria-current={c.id === currentId ? "true" : undefined}
+                disabled={locked && c.id !== currentId}
+                onClick={() => onOpen(c.id)}
+              >
+                <Icon name="chat" />
+                <span className="history-item__text">
+                  <span className="history-item__title">{conversationTitle(c)}</span>
+                  <span className="history-item__meta">expira em {minutesLeft(c)} min</span>
+                </span>
+              </button>
+            ))}
+          </nav>
+        )}
+
+        <nav aria-labelledby={`${id}-topics`}>
+          <p className="sidebar__label" id={`${id}-topics`}>
+            Assuntos
           </p>
-          {conversations.map((c) => (
+          {TOPICS.map((topic) => (
             <button
-              key={c.id}
-              className="vp-nav-item history-item"
+              key={topic.id}
+              className="vp-nav-item"
               type="button"
-              aria-current={c.id === currentId ? "true" : undefined}
-              disabled={locked && c.id !== currentId}
-              onClick={() => onOpen(c.id)}
+              aria-current={topic.id === topicId ? "true" : undefined}
+              onClick={() => onTopic(topic.id)}
             >
-              <Icon name="chat" />
-              <span className="history-item__text">
-                <span className="history-item__title">{conversationTitle(c)}</span>
-                <span className="history-item__meta">expira em {minutesLeft(c)} min</span>
-              </span>
+              <Icon name={topic.icon} />
+              {topic.label}
             </button>
           ))}
         </nav>
-      )}
-
-      <nav aria-labelledby={`${id}-topics`}>
-        <p className="sidebar__label" id={`${id}-topics`}>
-          Assuntos
-        </p>
-        {TOPICS.map((topic) => (
-          <button
-            key={topic.id}
-            className="vp-nav-item"
-            type="button"
-            aria-current={topic.id === topicId ? "true" : undefined}
-            onClick={() => onTopic(topic.id)}
-          >
-            <Icon name={topic.icon} />
-            {topic.label}
-          </button>
-        ))}
-      </nav>
+      </div>
 
       <div className="sidebar__footer">
         {trouble && (
