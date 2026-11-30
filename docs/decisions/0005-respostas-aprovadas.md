@@ -17,7 +17,7 @@ O que já foi medido e não resolveu:
   | Artigo principal entre os 4 primeiros | 44/50 | 40/50 | 47/50 |
   | Tempo extra por pergunta | 0 | 0,8 s | 8,7 s |
 
-  O bge dá nota quase zero às respostas inventadas mais graves, mas também às respostas "não oferecemos" (P009, P016, P025, P029, P084, P085) e à P010: o mesmo ponto cego do LLM. Como trava, barraria 5 erros e derrubaria 11 respostas certas. Não adotado. (O script e o resultado deste experimento ainda não estão no repositório: entram num PR próprio, para os números serem reproduzíveis.)
+  O bge dá nota quase zero às respostas inventadas mais graves, mas também às respostas "não oferecemos" (P009, P016, P025, P029, P084, P085) e à P010: o mesmo ponto cego do LLM. Como trava, barraria 5 erros e derrubaria 11 respostas certas. Não adotado. Reproduzido em 2026-11-30 com o script versionado (`python -m vaultpay_copilot.evaluation.compare_rerankers`, resultado em `data/eval/results/2026-11-30-rerankers-perguntas-v2.json`): AUC (0,709 / 0,702 / 0,761), artigo no top-4 (44, 40 e 47 de 50) e a trava simulada deram **iguais**; os tempos extras deram 0,9 s e 8,9 s (contra 0,8 s e 8,7 s), diferença de ruído da máquina. Versões dos dois rerankers travadas por hash de commit.
 
 **O que a Nathaly pediu para o produto:** responder o máximo possível; aceitar mensagens com várias perguntas; responder cada parte com a fonte; para a parte que as políticas não cobrem, dizer que não sabe e **oferecer** um atendente, sem encaminhar a conversa inteira; no máximo 10 s por resposta.
 

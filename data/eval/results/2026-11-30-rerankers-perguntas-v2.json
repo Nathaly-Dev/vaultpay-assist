@@ -1,0 +1,5798 @@
+{
+ "conjunto": "perguntas-v2.csv",
+ "rerankers": {
+  "mmarco-MiniLM": {
+   "repo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "revisao": "1427fd652930e4ba29e8149678df786c240d8825"
+  },
+  "bge-m3": {
+   "repo": "BAAI/bge-reranker-v2-m3",
+   "revisao": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  }
+ },
+ "linha_de_base": "2026-11-13-qwen3-4b-instruct-answer-v1-hibrida-rrf-perguntas-v2.json",
+ "relatorio": {
+  "similaridade (hoje)": {
+   "auc": 0.709,
+   "artigo_principal_no_top4": "44/50",
+   "trava_simulada": [
+    {
+     "corte": 0.8329,
+     "erros_barrados": 1,
+     "certas_perdidas": 4
+    },
+    {
+     "corte": 0.8463,
+     "erros_barrados": 3,
+     "certas_perdidas": 7
+    },
+    {
+     "corte": 0.8548,
+     "erros_barrados": 5,
+     "certas_perdidas": 11
+    }
+   ],
+   "latencia_mediana_ms": 0
+  },
+  "mmarco-MiniLM": {
+   "auc": 0.702,
+   "artigo_principal_no_top4": "40/50",
+   "trava_simulada": [
+    {
+     "corte": -4.7586,
+     "erros_barrados": 1,
+     "certas_perdidas": 3
+    },
+    {
+     "corte": -4.1565,
+     "erros_barrados": 2,
+     "certas_perdidas": 8
+    },
+    {
+     "corte": -3.6119,
+     "erros_barrados": 5,
+     "certas_perdidas": 12
+    }
+   ],
+   "latencia_mediana_ms": 886
+  },
+  "bge-m3": {
+   "auc": 0.761,
+   "artigo_principal_no_top4": "47/50",
+   "trava_simulada": [
+    {
+     "corte": 0.0013,
+     "erros_barrados": 0,
+     "certas_perdidas": 3
+    },
+    {
+     "corte": 0.0089,
+     "erros_barrados": 1,
+     "certas_perdidas": 6
+    },
+    {
+     "corte": 0.0189,
+     "erros_barrados": 5,
+     "certas_perdidas": 11
+    }
+   ],
+   "latencia_mediana_ms": 8947
+  }
+ },
+ "notas": {
+  "similaridade (hoje)": {
+   "P001": 0.8787819219361606,
+   "P002": 0.8695060014724794,
+   "P003": 0.8614168167114258,
+   "P004": 0.8851438164710999,
+   "P005": 0.8429446471615034,
+   "P006": 0.898471474647522,
+   "P007": 0.8664279659731424,
+   "P008": 0.8825865457900453,
+   "P009": 0.8257063135083742,
+   "P010": 0.8463420959507185,
+   "P011": 0.8453347086906433,
+   "P012": 0.8436513636320031,
+   "P013": 0.8428506851196289,
+   "P014": 0.861418604850769,
+   "P015": 0.8836550712585449,
+   "P016": 0.8316001892089844,
+   "P017": 0.8460835218429565,
+   "P018": 0.8327191571760695,
+   "P019": 0.8712685780961185,
+   "P020": 0.8441352341094489,
+   "P021": 0.8759046457977492,
+   "P022": 0.8850369717191752,
+   "P023": 0.8447440544228472,
+   "P024": 0.8913710713386536,
+   "P025": 0.8492687687495751,
+   "P026": 0.8430317137818522,
+   "P027": 0.8438752386644356,
+   "P028": 0.8236157894134521,
+   "P029": 0.8367699038019751,
+   "P030": 0.8419377898014924,
+   "P031": 0.875249139979432,
+   "P032": 0.8872339725494385,
+   "P033": 0.8917572498321533,
+   "P034": 0.9016565353171989,
+   "P035": 0.8765002040266747,
+   "P036": 0.9085222537206277,
+   "P037": 0.8985369861997986,
+   "P038": 0.860139437905585,
+   "P039": 0.8422151301971015,
+   "P040": 0.8520442335579271,
+   "P041": 0.8569435051746959,
+   "P042": 0.8434039102970422,
+   "P043": 0.8658519467203665,
+   "P044": 0.8531858921051025,
+   "P045": 0.9006806343591061,
+   "P046": 0.8931915291319454,
+   "P047": 0.8921236991882324,
+   "P048": 0.8881161742279633,
+   "P049": 0.8507238119409212,
+   "P050": 0.8452534171787863,
+   "P051": 0.8340225318656858,
+   "P052": 0.8614153348555976,
+   "P053": 0.8510310738664241,
+   "P054": 0.8617258236735077,
+   "P055": 0.8504838943481445,
+   "P056": 0.8548074960708618,
+   "P057": 0.8951696753501892,
+   "P058": 0.8500179737795622,
+   "P059": 0.8429212067770253,
+   "P060": 0.8642768859863281,
+   "P061": 0.8695465404065541,
+   "P062": 0.8483057022094727,
+   "P063": 0.8529142316682062,
+   "P064": 0.8329063356686245,
+   "P065": 0.8577819551359457,
+   "P066": 0.8851313063424062,
+   "P067": 0.8750335574150085,
+   "P068": 0.8512466638537265,
+   "P069": 0.8406342959025936,
+   "P070": 0.8516318290453074,
+   "P071": 0.8731306791305542,
+   "P072": 0.8661757787361293,
+   "P073": 0.8498169869293594,
+   "P074": 0.9151956489565598,
+   "P075": 0.8547742962837219,
+   "P076": 0.8308280211193564,
+   "P077": 0.8572734764488429,
+   "P078": 0.8692145503503682,
+   "P079": 0.9025291204452515,
+   "P080": 0.8844876954264838,
+   "P081": 0.8371570955859753,
+   "P082": 0.861632730413459,
+   "P083": 0.8671242515518831,
+   "P084": 0.8697748780250549,
+   "P085": 0.8118686434069713,
+   "P086": 0.8304818868637085,
+   "P087": 0.8321878910064697,
+   "P088": 0.8588869147497641,
+   "P089": 0.8353421092033386,
+   "P090": 0.8411908244376898,
+   "P091": 0.8337837706143791,
+   "P092": 0.8460679833807965,
+   "P093": 0.8385584450627315,
+   "P094": 0.8583528995513916,
+   "P095": 0.7912469506263733,
+   "P096": 0.8657754739656778,
+   "P097": 0.8306493759155273,
+   "P098": 0.8277684450149536,
+   "P099": 0.8413823341499382,
+   "P100": 0.824460650219341
+  },
+  "mmarco-MiniLM": {
+   "P001": 1.5292054414749146,
+   "P002": 0.982946515083313,
+   "P003": -1.6244832277297974,
+   "P004": 1.1321128606796265,
+   "P005": -3.8632750511169434,
+   "P006": 4.090506553649902,
+   "P007": -3.9051172733306885,
+   "P008": -2.0433976650238037,
+   "P009": -4.498244762420654,
+   "P010": -4.874067783355713,
+   "P011": -5.218286991119385,
+   "P012": -0.7428094744682312,
+   "P013": -3.6465394496917725,
+   "P014": -1.8714215755462646,
+   "P015": -0.2162274718284607,
+   "P016": -3.4931275844573975,
+   "P017": -5.921092510223389,
+   "P018": -4.758579730987549,
+   "P019": -4.264673709869385,
+   "P020": -4.534517765045166,
+   "P021": 0.8772260546684265,
+   "P022": 1.783539891242981,
+   "P023": -4.374968528747559,
+   "P024": 4.117400646209717,
+   "P025": -4.05652379989624,
+   "P026": -4.405381679534912,
+   "P027": -4.297525882720947,
+   "P028": -5.84148645401001,
+   "P029": -4.712487697601318,
+   "P030": -4.126521110534668,
+   "P031": -1.1708348989486694,
+   "P032": 4.597323894500732,
+   "P033": 5.128807544708252,
+   "P034": 4.546941757202148,
+   "P035": 1.942617416381836,
+   "P036": 3.9346959590911865,
+   "P037": 3.3036820888519287,
+   "P038": -3.3669447898864746,
+   "P039": -4.631335735321045,
+   "P040": -2.79030442237854,
+   "P041": -3.202810525894165,
+   "P042": -3.412490129470825,
+   "P043": -3.6118876934051514,
+   "P044": -3.8716204166412354,
+   "P045": 4.2028374671936035,
+   "P046": -0.19583097100257874,
+   "P047": 3.3102529048919678,
+   "P048": -0.41163766384124756,
+   "P049": -3.610849142074585,
+   "P050": -3.590956926345825,
+   "P051": -3.749523401260376,
+   "P052": -2.595320463180542,
+   "P053": -1.9277760982513428,
+   "P054": -3.7100603580474854,
+   "P055": -3.0330824851989746,
+   "P056": -4.901233196258545,
+   "P057": 2.179025888442993,
+   "P058": -4.9429192543029785,
+   "P059": -4.416480541229248,
+   "P060": 0.40146246552467346,
+   "P061": -1.9016966819763184,
+   "P062": -4.344076156616211,
+   "P063": -6.963681221008301,
+   "P064": -7.3688249588012695,
+   "P065": -2.4425647258758545,
+   "P066": -0.758190929889679,
+   "P067": 1.6568081378936768,
+   "P068": -1.6687054634094238,
+   "P069": -6.040398120880127,
+   "P070": -2.443986177444458,
+   "P071": -0.4648215174674988,
+   "P072": -2.003706932067871,
+   "P073": -3.080749750137329,
+   "P074": 5.522099018096924,
+   "P075": -3.388124704360962,
+   "P076": -5.746293544769287,
+   "P077": -5.325257778167725,
+   "P078": -2.64379620552063,
+   "P079": 0.6839267015457153,
+   "P080": -3.347264051437378,
+   "P081": -4.156498432159424,
+   "P082": -3.9162793159484863,
+   "P083": -2.9528141021728516,
+   "P084": -3.8636388778686523,
+   "P085": -2.1052162647247314,
+   "P086": -4.4084792137146,
+   "P087": -4.727907657623291,
+   "P088": -4.750458717346191,
+   "P089": -5.241396427154541,
+   "P090": -4.589244365692139,
+   "P091": -5.325232028961182,
+   "P092": -3.160433530807495,
+   "P093": -4.996941566467285,
+   "P094": -5.477029323577881,
+   "P095": -4.759725093841553,
+   "P096": -5.078237056732178,
+   "P097": -5.1263508796691895,
+   "P098": -4.972451686859131,
+   "P099": -4.451698303222656,
+   "P100": -3.657890796661377
+  },
+  "bge-m3": {
+   "P001": 0.9545912146568298,
+   "P002": 0.17845162749290466,
+   "P003": 0.04364084452390671,
+   "P004": 0.9333176612854004,
+   "P005": 0.002882686909288168,
+   "P006": 0.9856431484222412,
+   "P007": 0.008863229304552078,
+   "P008": 0.5009458661079407,
+   "P009": 0.0003961444308515638,
+   "P010": 0.005786903668195009,
+   "P011": 0.004361208062618971,
+   "P012": 0.16994163393974304,
+   "P013": 0.010286533273756504,
+   "P014": 0.1886163353919983,
+   "P015": 0.9530921578407288,
+   "P016": 0.0013427493395283818,
+   "P017": 0.0020806537941098213,
+   "P018": 0.025489607825875282,
+   "P019": 0.12267488986253738,
+   "P020": 0.00048230093671008945,
+   "P021": 0.9504733681678772,
+   "P022": 0.8938347697257996,
+   "P023": 0.0011174657847732306,
+   "P024": 0.9225069880485535,
+   "P025": 0.00045225571375340223,
+   "P026": 0.01571369171142578,
+   "P027": 0.0011243631597608328,
+   "P028": 0.0027935130055993795,
+   "P029": 2.8828459107899107e-05,
+   "P030": 0.00036189626553095877,
+   "P031": 0.5326785445213318,
+   "P032": 0.9832461476325989,
+   "P033": 0.9904516935348511,
+   "P034": 0.9877381324768066,
+   "P035": 0.9537971615791321,
+   "P036": 0.9371777772903442,
+   "P037": 0.9172911047935486,
+   "P038": 0.018861619755625725,
+   "P039": 0.05797339975833893,
+   "P040": 0.3291184902191162,
+   "P041": 0.4035674035549164,
+   "P042": 0.0006433136877603829,
+   "P043": 0.012308900244534016,
+   "P044": 0.0022840220481157303,
+   "P045": 0.9463821053504944,
+   "P046": 0.7793140411376953,
+   "P047": 0.9496747255325317,
+   "P048": 0.8845661282539368,
+   "P049": 0.0011241083266213536,
+   "P050": 0.00038300344021990895,
+   "P051": 0.0025657133664935827,
+   "P052": 0.011875061318278313,
+   "P053": 0.0475304052233696,
+   "P054": 0.07763315737247467,
+   "P055": 0.007514769211411476,
+   "P056": 0.010660494677722454,
+   "P057": 0.8713741302490234,
+   "P058": 0.00023867115669418126,
+   "P059": 0.018725214526057243,
+   "P060": 0.7264040112495422,
+   "P061": 0.07841816544532776,
+   "P062": 0.0012800509575754404,
+   "P063": 0.00042718363692983985,
+   "P064": 0.002336558187380433,
+   "P065": 0.06576650589704514,
+   "P066": 0.044205084443092346,
+   "P067": 0.6220303177833557,
+   "P068": 0.08432822674512863,
+   "P069": 0.0009403492440469563,
+   "P070": 0.17203862965106964,
+   "P071": 0.5438393354415894,
+   "P072": 0.0705207958817482,
+   "P073": 0.08959878236055374,
+   "P074": 0.9932540059089661,
+   "P075": 0.1714094877243042,
+   "P076": 0.00010340705193812028,
+   "P077": 0.027068989351391792,
+   "P078": 0.43255650997161865,
+   "P079": 0.977614164352417,
+   "P080": 0.7213059663772583,
+   "P081": 0.0002945384185295552,
+   "P082": 0.011484436690807343,
+   "P083": 0.5128360986709595,
+   "P084": 0.01216976996511221,
+   "P085": 9.828967449720949e-05,
+   "P086": 0.0002700053446460515,
+   "P087": 0.00015244878886733204,
+   "P088": 0.0007749655051156878,
+   "P089": 0.0011097837705165148,
+   "P090": 0.0025417457800358534,
+   "P091": 0.00011862723476951942,
+   "P092": 0.014663152396678925,
+   "P093": 0.0003060513408854604,
+   "P094": 0.0001849943510023877,
+   "P095": 3.205980101483874e-05,
+   "P096": 0.0007844144129194319,
+   "P097": 0.00046546701923944056,
+   "P098": 0.0005682072369381785,
+   "P099": 0.0002573374367784709,
+   "P100": 0.007050930522382259
+  }
+ },
+ "top4": {
+  "similaridade (hoje)": {
+   "P001": [
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P002": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P003": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P004": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P005": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P006": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P007": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P008": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ]
+   ],
+   "P009": [
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P010": [
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P011": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P012": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P013": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P014": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P015": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P016": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P017": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P018": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P019": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P020": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P021": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P022": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P023": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P024": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-atendimento",
+     6
+    ]
+   ],
+   "P025": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P026": [
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P027": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P028": [
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-atendimento",
+     3
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-atendimento",
+     2
+    ]
+   ],
+   "P029": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P030": [
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     5
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P031": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P032": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P033": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P034": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ]
+   ],
+   "P035": [
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P036": [
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P037": [
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P038": [
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ]
+   ],
+   "P039": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P040": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ]
+   ],
+   "P041": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-pix",
+     1
+    ]
+   ],
+   "P042": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ]
+   ],
+   "P043": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ]
+   ],
+   "P044": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P045": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P046": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P047": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P048": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     6
+    ]
+   ],
+   "P049": [
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-pix",
+     1
+    ]
+   ],
+   "P050": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ]
+   ],
+   "P051": [
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-atendimento",
+     2
+    ]
+   ],
+   "P052": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P053": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-atendimento",
+     3
+    ]
+   ],
+   "P054": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-atendimento",
+     3
+    ]
+   ],
+   "P055": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ]
+   ],
+   "P056": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ]
+   ],
+   "P057": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P058": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P059": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P060": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P061": [
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P062": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P063": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P064": [
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-atendimento",
+     3
+    ]
+   ],
+   "P065": [
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P066": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P067": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-atendimento",
+     5
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-pix-med",
+     3
+    ]
+   ],
+   "P068": [
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P069": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P070": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P071": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P072": [
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P073": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P074": [
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ]
+   ],
+   "P075": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-privacidade",
+     2
+    ]
+   ],
+   "P076": [
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-atendimento",
+     3
+    ]
+   ],
+   "P077": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P078": [
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P079": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-atendimento",
+     3
+    ]
+   ],
+   "P080": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     4
+    ]
+   ],
+   "P081": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P082": [
+    [
+     "politica-atendimento",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     3
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P083": [
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ]
+   ],
+   "P084": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P085": [
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P086": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ]
+   ],
+   "P087": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P088": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P089": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P090": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P091": [
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-atendimento",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P092": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ]
+   ],
+   "P093": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P094": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-pix",
+     3
+    ]
+   ],
+   "P095": [
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P096": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     4
+    ]
+   ],
+   "P097": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P098": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ]
+   ],
+   "P099": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P100": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ]
+  },
+  "mmarco-MiniLM": {
+   "P001": [
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P002": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P003": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P004": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P005": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P006": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P007": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P008": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P009": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ]
+   ],
+   "P010": [
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ]
+   ],
+   "P011": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ]
+   ],
+   "P012": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P013": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-cartao",
+     4
+    ]
+   ],
+   "P014": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P015": [
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P016": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ]
+   ],
+   "P017": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P018": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ]
+   ],
+   "P019": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ]
+   ],
+   "P020": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P021": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P022": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P023": [
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P024": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-atendimento",
+     6
+    ]
+   ],
+   "P025": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P026": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P027": [
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ]
+   ],
+   "P028": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P029": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ]
+   ],
+   "P030": [
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P031": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P032": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P033": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P034": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P035": [
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     3
+    ]
+   ],
+   "P036": [
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P037": [
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix",
+     1
+    ]
+   ],
+   "P038": [
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P039": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ]
+   ],
+   "P040": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-atendimento",
+     6
+    ]
+   ],
+   "P041": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P042": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ]
+   ],
+   "P043": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ]
+   ],
+   "P044": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P045": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P046": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P047": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P048": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P049": [
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P050": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P051": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P052": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P053": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-pix",
+     2
+    ]
+   ],
+   "P054": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P055": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P056": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P057": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-privacidade",
+     6
+    ]
+   ],
+   "P058": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P059": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P060": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P061": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P062": [
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P063": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P064": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-atendimento",
+     2
+    ]
+   ],
+   "P065": [
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P066": [
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P067": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P068": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P069": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     3
+    ]
+   ],
+   "P070": [
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P071": [
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P072": [
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-atendimento",
+     3
+    ],
+    [
+     "politica-atendimento",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ]
+   ],
+   "P073": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ]
+   ],
+   "P074": [
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P075": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P076": [
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ]
+   ],
+   "P077": [
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ]
+   ],
+   "P078": [
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P079": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P080": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-atendimento",
+     4
+    ]
+   ],
+   "P081": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-atendimento",
+     2
+    ]
+   ],
+   "P082": [
+    [
+     "politica-atendimento",
+     3
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P083": [
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-atendimento",
+     4
+    ]
+   ],
+   "P084": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P085": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ]
+   ],
+   "P086": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ]
+   ],
+   "P087": [
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-pix-med",
+     3
+    ]
+   ],
+   "P088": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P089": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ]
+   ],
+   "P090": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P091": [
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P092": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P093": [
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ]
+   ],
+   "P094": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     3
+    ]
+   ],
+   "P095": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P096": [
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P097": [
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P098": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P099": [
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P100": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ]
+  },
+  "bge-m3": {
+   "P001": [
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ]
+   ],
+   "P002": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P003": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P004": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-privacidade",
+     2
+    ]
+   ],
+   "P005": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P006": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ]
+   ],
+   "P007": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P008": [
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P009": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P010": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P011": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ]
+   ],
+   "P012": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P013": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-pix-med",
+     3
+    ]
+   ],
+   "P014": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ]
+   ],
+   "P015": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P016": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P017": [
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P018": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-atendimento",
+     2
+    ]
+   ],
+   "P019": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ]
+   ],
+   "P020": [
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ]
+   ],
+   "P021": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P022": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P023": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P024": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-atendimento",
+     5
+    ]
+   ],
+   "P025": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-atendimento",
+     4
+    ]
+   ],
+   "P026": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-privacidade",
+     6
+    ]
+   ],
+   "P027": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P028": [
+    [
+     "politica-atendimento",
+     3
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P029": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P030": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P031": [
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix-med",
+     3
+    ]
+   ],
+   "P032": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     3
+    ]
+   ],
+   "P033": [
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ]
+   ],
+   "P034": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix",
+     5
+    ]
+   ],
+   "P035": [
+    [
+     "politica-pix",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ]
+   ],
+   "P036": [
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P037": [
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     4
+    ]
+   ],
+   "P038": [
+    [
+     "politica-conta-digital",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P039": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-pix",
+     2
+    ]
+   ],
+   "P040": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P041": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-pix",
+     2
+    ]
+   ],
+   "P042": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ]
+   ],
+   "P043": [
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     4
+    ]
+   ],
+   "P044": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P045": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P046": [
+    [
+     "politica-cartao",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P047": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ]
+   ],
+   "P048": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     6
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P049": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ]
+   ],
+   "P050": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ]
+   ],
+   "P051": [
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P052": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P053": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P054": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-pix",
+     5
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P055": [
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P056": [
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ]
+   ],
+   "P057": [
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P058": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P059": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     3
+    ]
+   ],
+   "P060": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ]
+   ],
+   "P061": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-pix-med",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ]
+   ],
+   "P062": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P063": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-pix",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P064": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-pix",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P065": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ]
+   ],
+   "P066": [
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     6
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P067": [
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P068": [
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P069": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P070": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     1
+    ]
+   ],
+   "P071": [
+    [
+     "politica-pix-med",
+     1
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-pix-med",
+     3
+    ]
+   ],
+   "P072": [
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-pix-med",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     6
+    ]
+   ],
+   "P073": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P074": [
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P075": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-privacidade",
+     6
+    ]
+   ],
+   "P076": [
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-pix-med",
+     2
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P077": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-seguranca-fraude",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ]
+   ],
+   "P078": [
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     4
+    ]
+   ],
+   "P079": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-atendimento",
+     1
+    ]
+   ],
+   "P080": [
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-atendimento",
+     1
+    ],
+    [
+     "politica-atendimento",
+     4
+    ],
+    [
+     "politica-atendimento",
+     6
+    ]
+   ],
+   "P081": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ]
+   ],
+   "P082": [
+    [
+     "politica-atendimento",
+     5
+    ],
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-pix-med",
+     3
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P083": [
+    [
+     "politica-atendimento",
+     6
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-atendimento",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P084": [
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P085": [
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "tabela-tarifas",
+     3
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     5
+    ]
+   ],
+   "P086": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-privacidade",
+     3
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P087": [
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-privacidade",
+     3
+    ]
+   ],
+   "P088": [
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P089": [
+    [
+     "politica-seguranca-fraude",
+     5
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     3
+    ],
+    [
+     "politica-cartao",
+     5
+    ]
+   ],
+   "P090": [
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "politica-pix-med",
+     4
+    ]
+   ],
+   "P091": [
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ],
+    [
+     "politica-privacidade",
+     6
+    ],
+    [
+     "politica-privacidade",
+     1
+    ]
+   ],
+   "P092": [
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "politica-conta-digital",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-cartao",
+     4
+    ]
+   ],
+   "P093": [
+    [
+     "politica-seguranca-fraude",
+     3
+    ],
+    [
+     "politica-seguranca-fraude",
+     6
+    ],
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-seguranca-fraude",
+     2
+    ]
+   ],
+   "P094": [
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-pix",
+     3
+    ],
+    [
+     "politica-privacidade",
+     4
+    ],
+    [
+     "politica-conta-digital",
+     2
+    ]
+   ],
+   "P095": [
+    [
+     "politica-privacidade",
+     5
+    ],
+    [
+     "politica-privacidade",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ],
+    [
+     "politica-privacidade",
+     6
+    ]
+   ],
+   "P096": [
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "politica-cartao",
+     5
+    ],
+    [
+     "tabela-tarifas",
+     2
+    ]
+   ],
+   "P097": [
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     1
+    ],
+    [
+     "politica-conta-digital",
+     4
+    ]
+   ],
+   "P098": [
+    [
+     "tabela-tarifas",
+     2
+    ],
+    [
+     "politica-seguranca-fraude",
+     1
+    ],
+    [
+     "politica-pix-med",
+     6
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ],
+   "P099": [
+    [
+     "politica-cartao",
+     1
+    ],
+    [
+     "politica-cartao",
+     2
+    ],
+    [
+     "tabela-tarifas",
+     1
+    ],
+    [
+     "politica-privacidade",
+     2
+    ]
+   ],
+   "P100": [
+    [
+     "politica-conta-digital",
+     2
+    ],
+    [
+     "politica-cartao",
+     6
+    ],
+    [
+     "tabela-tarifas",
+     4
+    ],
+    [
+     "politica-cartao",
+     2
+    ]
+   ]
+  }
+ }
+}
