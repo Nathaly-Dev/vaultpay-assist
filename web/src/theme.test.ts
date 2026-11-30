@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyTheme, loadTheme, saveTheme } from "./theme";
+import { applyTheme, loadTheme, nextTheme, saveTheme } from "./theme";
 
 function memoryStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -51,5 +51,12 @@ describe("applyTheme", () => {
 
     applyTheme("light", root);
     expect(root.dataset.theme).toBe("light");
+  });
+});
+
+describe("nextTheme", () => {
+  it("o botão alterna entre claro e escuro", () => {
+    expect(nextTheme("light")).toBe("dark");
+    expect(nextTheme("dark")).toBe("light");
   });
 });
