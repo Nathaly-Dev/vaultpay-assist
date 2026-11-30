@@ -236,11 +236,15 @@ PYTHONPATH=src .venv/Scripts/python -m vaultpay_copilot.evaluation.run_eval --es
 
 | Medida | Gera texto (`answer-v1`) | Escolhe (`select-v1`) |
 |---|---|---|
+| Certas entregues | 78/100 | **81/100** |
+| Erradas entregues | 18/100 | **11/100** |
 | Decisão certa | 80/100 | **82/100** |
 | Com base: respondeu | **46/50** | 42/50 |
 | Sem base: respondeu (o erro mais grave) | 16/50 | **10/50** |
 | O texto entregue pode ter sido escrito pelo modelo? | sim | **não** (só textos da biblioteca) |
 | Tempo com o modelo (mediana / 90%) | 11,7 s / 17,2 s | **5,4 s / 7,9 s** |
+
+**Certa entregue:** respondeu com a fonte certa, ou encaminhou uma pergunta sem base. **Errada entregue:** respondeu uma pergunta sem base, ou respondeu com a fonte errada uma pergunta com base. Encaminhar uma pergunta que tinha base não é errada (o cliente não recebe nada falso), só perde a chance de ajudar. A "decisão certa" engana no modo escolha porque conta como acerto responder com a resposta errada a uma pergunta com base; por isso as duas primeiras linhas são as que valem. Reproduzir: `resumo.certas_entregues` e `resumo.erradas_entregues` no arquivo de resultado.
 
 Os 10 que ainda respondem sem base entregam textos aprovados: 6 são verdadeiros e próximos do assunto; 4 são do assunto errado (P013, P056, P062, P071). Detalhes no ADR. Duas tentativas de recuperar as 4 perguntas com base perdidas (prompt `select-v2` e 6 trechos) recuperaram as perguntas, mas aumentaram as respostas erradas entregues (11 → 13 e 11 → 14). Não adotadas.
 
