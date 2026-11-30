@@ -248,6 +248,8 @@ PYTHONPATH=src .venv/Scripts/python -m vaultpay_copilot.evaluation.run_eval --es
 
 Os 10 que ainda respondem sem base entregam textos aprovados: 6 são verdadeiros e próximos do assunto; 4 são do assunto errado (P013, P056, P062, P071). Detalhes no ADR. Duas tentativas de recuperar as 4 perguntas com base perdidas (prompt `select-v2` e 6 trechos) recuperaram as perguntas, mas aumentaram as respostas erradas entregues (11 → 13 e 11 → 14). Não adotadas.
 
+**A API e a tela usam o atendente por escolha** desde 2026-11-30 (validado só nesta máquina, com modelo e banco locais e dados fictícios). Limite conhecido: quando a pergunta cita a palavra "CPF", o modelo pode escolher a resposta sobre CPF mesmo que o assunto seja outro (a busca acha o artigo certo; o erro é na escolha). Uma correção de prompt foi tentada e não funcionou (ADR 0005); o tamanho do problema ainda não foi medido. Perguntas com várias partes na mesma mensagem ainda não são tratadas.
+
 Resultados completos em [`data/eval/results/`](data/eval/results/).
 
 **Latência** (2026-10-30, Ryzen 7 5825U sem GPU dedicada, 16 GB, `qwen3:4b-instruct` no Ollama). É medida de velocidade, não de qualidade: as 10 perguntas do medidor só servem de carga.
