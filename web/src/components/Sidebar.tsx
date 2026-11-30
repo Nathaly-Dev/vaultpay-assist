@@ -3,7 +3,7 @@ import type { ServiceStatus } from "../api";
 import wordmark from "../design-system/logo/vaultpay-wordmark-on-dark.svg";
 import { type Conversation, conversationTitle, minutesLeft } from "../history";
 import { Icon } from "../icons";
-import { THEMES, type Theme } from "../theme";
+import { nextTheme, type Theme } from "../theme";
 import { TOPICS } from "../topics";
 
 interface Props {
@@ -103,14 +103,18 @@ export function Sidebar(props: Props) {
             {trouble.label}
           </p>
         )}
-        <div className="vp-segmented" role="group" aria-label="Tema">
-          {THEMES.map((t) => (
-            <button key={t.value} type="button" aria-pressed={theme === t.value} onClick={() => onTheme(t.value)}>
-              {t.label}
-            </button>
-          ))}
+        <div className="sidebar__foot">
+          <button
+            className="vp-btn vp-btn--icon"
+            type="button"
+            title={theme === "dark" ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
+            onClick={() => onTheme(nextTheme(theme))}
+          >
+            <Icon name={theme === "dark" ? "sun" : "moon"} />
+            <span className="vp-sr-only">{theme === "dark" ? "Mudar para o tema claro" : "Mudar para o tema escuro"}</span>
+          </button>
+          <p className="sidebar__disclaimer">VaultPay é uma empresa fictícia, criada para portfólio.</p>
         </div>
-        <p className="sidebar__disclaimer">VaultPay é uma empresa fictícia, criada para portfólio.</p>
       </div>
     </aside>
   );

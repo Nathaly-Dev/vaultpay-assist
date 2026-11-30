@@ -40,7 +40,9 @@ h1, h2, p { margin: 0; }
 .history-item__meta { font-size: var(--vp-text-xs); font-weight: var(--vp-weight-regular); }
 .brand__close { margin-left: auto; align-self: center; }
 .sidebar__footer { margin-top: auto; display: grid; gap: var(--vp-space-3); }
-.sidebar__disclaimer { font-size: var(--vp-text-xs); padding: 0 var(--vp-space-2); }
+.sidebar__foot { display: flex; align-items: center; gap: var(--vp-space-3); }
+.sidebar__foot .vp-btn { flex: none; }
+.sidebar__disclaimer { font-size: var(--vp-text-xs); }
 
 /* Cada versão do símbolo aparece só no tema certo: claro, salvo se a pessoa escolher o escuro. */
 .on-dark { display: none; }
