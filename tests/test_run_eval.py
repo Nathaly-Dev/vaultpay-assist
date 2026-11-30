@@ -226,3 +226,21 @@ def test_escolha_e_trechos():
 def test_recusa_opcao_invalida(arg):
     with pytest.raises(SystemExit):
         parse_args([arg])
+
+
+def test_resumo_separa_certas_e_erradas_entregues():
+    summary = summarize(results_sample())
+
+    # certa entregue: respondeu com a fonte certa (P1) ou encaminhou sem base (P2)
+    assert summary["certas_entregues"] == 2
+    # errada entregue: respondeu sem base (P4) ou com a fonte errada (P3)
+    assert summary["erradas_entregues"] == ["P3", "P4"]
+
+
+def test_encaminhar_com_base_nao_e_certa_nem_errada_entregue():
+    # Perdeu a chance de ajudar, mas não entregou nada errado ao cliente.
+    summary = summarize([score(WITH_ANSWER, ESCALATED, [chunk(*PIX5, 0.91)])])
+
+    assert summary["certas_entregues"] == 0
+    assert summary["erradas_entregues"] == []
+    assert summary["encaminhou_com_base"] == ["P1"]
