@@ -5,10 +5,23 @@
 
 html, body, #root { height: 100%; }
 
-/* Barras de rolagem finas, sem trilho e sem setas, com a cor dos tokens (claro e escuro). */
+/* Barras de rolagem finas, sem trilho e sem setas, com a cor dos tokens (claro e escuro).
+   O jeito padrão (Firefox) afina e colore, mas o Chrome e o Edge mantêm as setas nele;
+   por isso, onde existe ::-webkit-scrollbar, a barra é desenhada por ele. */
 .sidebar, .chat__thread, .quick {
   scrollbar-width: thin;
   scrollbar-color: var(--vp-border-input) transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .sidebar, .chat__thread, .quick { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar { width: var(--vp-space-2); height: var(--vp-space-2); }
+  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar-track { background: transparent; }
+  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar-button { display: none; }
+  :is(.sidebar, .chat__thread, .quick)::-webkit-scrollbar-thumb {
+    background: var(--vp-border-input);
+    border-radius: var(--vp-radius-full);
+  }
 }
 
 body {
