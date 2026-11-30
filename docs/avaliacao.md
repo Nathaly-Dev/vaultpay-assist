@@ -2,7 +2,7 @@
 
 Diário das medições do VaultPay Assist, na ordem em que aconteceram. O resumo está no [README](../README.md#resultados); aqui ficam os números completos, as tentativas que não deram certo e o porquê. Nada daqui é apagado: o que foi medido e descartado continua registrado.
 
-**Qualidade.** Conjunto de 30 perguntas escritas à mão ([`data/eval/`](../data/eval/)): 22 com resposta nas políticas, 8 sem. Mesmo modelo (`qwen3:4b-instruct`), prompt (`answer-v1`) e `MIN_SIMILARITY=0.80` nas duas colunas; só a busca mudou. Com 30 perguntas, cada uma vale 3,3 pontos: por isso os números vão em contagem.
+**Qualidade.** Conjunto de 30 perguntas sugeridas pela IA e conferidas à mão ([`data/eval/`](../data/eval/)): 22 com resposta nas políticas, 8 sem. Mesmo modelo (`qwen3:4b-instruct`), prompt (`answer-v1`) e `MIN_SIMILARITY=0.80` nas duas colunas; só a busca mudou. Com 30 perguntas, cada uma vale 3,3 pontos: por isso os números vão em contagem.
 
 ```bash
 PYTHONPATH=src .venv/Scripts/python -m vaultpay_copilot.evaluation.run_eval
@@ -38,7 +38,7 @@ O que continua errado, e por quê:
 - **v3** explicou o campo `answerable` ("os trechos falam do assunto, mesmo que a resposta seja não"). Resolveu a P010, mas o modelo passou a inventar negativas sem base: "não oferece cartão adicional" (P023) e "não é possível conta conjunta" (P011). As políticas não dizem nenhuma das duas coisas.
 - Conclusão: com este modelo, mexer no prompt troca um erro por outro, e responder sem base é o erro mais grave num atendimento. Os dois arquivos ficam no repositório porque prompt usado numa medição não é apagado nem editado.
 
-**Linha de base no conjunto v2 (2026-11-13).** 100 perguntas escritas à mão: 50 com base e 50 sem. Mesmo modelo, prompt `answer-v1`, busca híbrida e `MIN_SIMILARITY=0.80`. **Não se compara com a tabela acima**, porque a prova é outra. A v2 é o medidor daqui para a frente.
+**Linha de base no conjunto v2 (2026-11-13).** 100 perguntas sugeridas pela IA e conferidas à mão: 50 com base e 50 sem. Mesmo modelo, prompt `answer-v1`, busca híbrida e `MIN_SIMILARITY=0.80`. **Não se compara com a tabela acima**, porque a prova é outra. A v2 é o medidor daqui para a frente.
 
 | Medida | Resultado |
 |---|---|

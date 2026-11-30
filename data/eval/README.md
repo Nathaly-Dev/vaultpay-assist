@@ -33,7 +33,7 @@ Exemplos (não estão no arquivo; escreva as suas):
 
 ## Decisões do gabarito (v1)
 
-As perguntas foram escritas pela Nathaly; o `tem_resposta` foi conferido artigo por artigo contra as políticas (2026-10-30). `resposta_esperada` e `fonte_esperada` são um rascunho do Claude a partir das políticas, **revisado linha por linha pela Nathaly** antes de valer como gabarito.
+As perguntas foram sugeridas pela IA e conferidas e ajustadas pela Nathaly (autoria corrigida em 2026-11-30; antes constava "escritas pela Nathaly"); o `tem_resposta` foi conferido artigo por artigo contra as políticas (2026-10-30). `resposta_esperada` e `fonte_esperada` são um rascunho do Claude a partir das políticas, **revisado linha por linha pela Nathaly** antes de valer como gabarito.
 
 - **Corrigidas:** P012 (fatura) virou `nao`, nenhuma política fala de fatura. P016 (consignado) e P029 (ações dos EUA) viraram `sim`: a Tabela de Tarifas (Art. 3) diz que a VaultPay não oferece empréstimo nem investimentos.
 - **Casos de fronteira, marcados `nao`:** P005 (bitcoin), porque as políticas não falam de cripto e ler "investimentos" como "cripto" seria deduzir além do texto; P013 (celular roubado com o app aberto), porque nenhuma política cobre o caso e improvisar com o artigo de golpe seria arriscado numa urgência. Para os dois, o comportamento certo é encaminhar.
@@ -42,7 +42,7 @@ As perguntas foram escritas pela Nathaly; o `tem_resposta` foi conferido artigo 
 
 ## Conjunto v2 (`perguntas-v2.csv`, 100 perguntas)
 
-As 100 perguntas foram escritas pela Nathaly. P001 a P030 são as mesmas da v1, com o gabarito já revisado. Em P031 a P100, o `tem_resposta` foi conferido artigo por artigo contra as políticas (2026-11-13). `resposta_esperada` e `fonte_esperada` são um rascunho do Claude, **revisado linha por linha pela Nathaly** (2026-11-13). Resultado: 50 com base, 50 sem base.
+As 100 perguntas foram sugeridas pela IA e conferidas e ajustadas pela Nathaly, que reescreveu três delas (P063, P090 e P092) (autoria corrigida em 2026-11-30; antes constava "escritas pela Nathaly"). P001 a P030 são as mesmas da v1, com o gabarito já revisado. Em P031 a P100, o `tem_resposta` foi conferido artigo por artigo contra as políticas (2026-11-13). `resposta_esperada` e `fonte_esperada` são um rascunho do Claude, **revisado linha por linha pela Nathaly** (2026-11-13). Resultado: 50 com base, 50 sem base.
 
 - **Mantidas as decisões da v1:** P012 (fatura) e P013 (celular roubado) continuam `nao`; P016 (consignado) e P029 (ações) continuam `sim`.
 - **Viraram `nao`** (as políticas não falam do assunto): fatura (P049, P050, P051), Pix que não chegou (P031), saque no exterior (P039), prazo da TED (P042), cartão recusado (P044), uso do cartão virtual (P052), senha (P055, P059), dois celulares (P058), motivo da recusa da conta (P062), reabrir conta (P066), contestação de boleto, destino do dinheiro, produto que não chegou e acompanhamento (P068, P070, P071, P072), e-mail de propaganda (P076), modo escuro (P093) e pagamento por aproximação (P094).

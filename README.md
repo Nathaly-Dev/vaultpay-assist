@@ -23,7 +23,7 @@ Chatbot de atendimento ao cliente de uma fintech **fictícia**: responde só com
 
 ## Resultados
 
-100 perguntas escritas por mim (50 com resposta nas políticas e 50 sem), medidas sempre com o mesmo modelo, a mesma busca e a mesma nota mínima. Os números completos, as tentativas que não deram certo e o porquê estão em [`docs/avaliacao.md`](docs/avaliacao.md).
+100 perguntas sugeridas pela IA e conferidas por mim (50 com resposta nas políticas e 50 sem), medidas sempre com o mesmo modelo, a mesma busca e a mesma nota mínima. Os números completos, as tentativas que não deram certo e o porquê estão em [`docs/avaliacao.md`](docs/avaliacao.md).
 
 | | O modelo escreve a resposta (início) | O modelo escolhe uma resposta aprovada (hoje) |
 |---|---|---|
@@ -238,13 +238,14 @@ Cada decisão cara de desfazer tem um registro (contexto, alternativas, consequ�
 - Validado só no meu computador, com um modelo pequeno (4 bilhões de parâmetros), sem deploy e sem usuários reais.
 - 11 respostas erradas em 100 perguntas ([detalhes](docs/avaliacao.md)): é melhor que o início (18), mas ainda não é um número para produção.
 - Quando a pergunta contém a palavra "CPF", o modelo pode escolher a resposta sobre CPF mesmo que o assunto seja outro. A busca acha o artigo certo; o erro está na escolha. Uma correção por prompt foi tentada e não funcionou ([ADR 0005](docs/decisions/0005-respostas-aprovadas.md)); o tamanho do problema ainda não foi medido.
+- As perguntas de avaliação foram sugeridas pela IA e conferidas por mim, não vieram de clientes reais: podem ter vícios que eu não percebi.
 - Uma pergunta por mensagem: "qual o limite do Pix e o horário?" ainda não é separada em duas.
 - O texto das respostas aprovadas foi revisado por mim; uma revisão independente ainda não aconteceu.
 
 **Próximos passos:**
 
 1. Perguntas com mais de um assunto na mesma mensagem, respondendo cada parte e encaminhando só o que não tem base.
-2. Perguntas com dado pessoal no conjunto de avaliação (escritas por mim) para medir o problema do CPF antes de corrigir.
+2. Perguntas com dado pessoal no conjunto de avaliação (sugeridas pela IA e conferidas por mim) para medir o problema do CPF antes de corrigir.
 3. Testar um modelo maior (custo: tempo de resposta) e uma suíte de ataques de injeção de prompt.
 4. Análise dos encaminhamentos e demo com a aplicação inteira no Docker.
 
@@ -252,8 +253,8 @@ Cada decisão cara de desfazer tem um registro (contexto, alternativas, consequ�
 
 Uso o Claude Code como mentor técnico e para escrever código, sempre sob a minha aprovação. A divisão do trabalho:
 
-- **A IA** propõe alternativas com prós e contras, escreve código, testes e documentação, roda as medições e aponta o que deu errado.
-- **Eu** defini o problema e o escopo; aprovei cada decisão de arquitetura antes do código (banco, busca híbrida, respostas aprovadas); **escrevi as 100 perguntas de avaliação** e revisei o gabarito; **revisei e aprovei, em blocos, as 71 respostas da biblioteca**; escolhi o caminho "o modelo escolhe, não escreve" depois de ver as alternativas; e decidi o que não adotar (prompts e rerankers medidos e descartados).
+- **A IA** propõe alternativas com prós e contras, escreve código, testes e documentação, sugere as perguntas de avaliação, rascunha o gabarito e as respostas aprovadas, roda as medições e aponta o que deu errado.
+- **Eu** defini o problema e o escopo; aprovei cada decisão de arquitetura antes do código (banco, busca híbrida, respostas aprovadas); **li e conferi as 100 perguntas de avaliação sugeridas pela IA**, ajustei palavras, reescrevi três e revisei o gabarito linha por linha; **revisei e aprovei, em blocos, as 71 respostas da biblioteca**; escolhi o caminho "o modelo escolhe, não escreve" depois de ver as alternativas; e decidi o que não adotar (prompts e rerankers medidos e descartados).
 - **Como a gente confere:** testes, lint e `gitleaks` no CI; testes de mutação em partes críticas; uma revisão independente da API (9 achados, todos corrigidos); e medição antes e depois de cada mudança, com a regra de nunca ajustar a prova ao resultado.
 
 Nada neste repositório foi feito para impressionar: o que não funcionou (prompts v2 e v3, rerankers, a hipótese errada sobre o CPF) está registrado, com o motivo.
