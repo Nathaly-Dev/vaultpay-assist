@@ -5,6 +5,12 @@
 
 html, body, #root { height: 100%; }
 
+/* Barras de rolagem finas, sem trilho e sem setas, com a cor dos tokens (claro e escuro). */
+.sidebar, .chat__thread, .quick {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-border-input) transparent;
+}
+
 body {
   margin: 0;
   background: var(--vp-surface-0);
