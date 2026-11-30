@@ -10,7 +10,9 @@ import psycopg
 from pgvector.psycopg import register_vector
 
 from vaultpay_copilot.config import LlmSettings, Settings
-from vaultpay_copilot.rag.assistant import Llm, Reply, answer, handoff_reply
+from vaultpay_copilot.rag import selector
+from vaultpay_copilot.rag.answers import ApprovedAnswer, load_library
+from vaultpay_copilot.rag.assistant import Llm, Reply, handoff_reply
 from vaultpay_copilot.rag.recorder import record
 from vaultpay_copilot.rag.retriever import search
 
@@ -37,15 +39,18 @@ class Copilot:
     embed: Embedder
     llm: CheckableLlm
     min_similarity: float
+    library: dict[str, ApprovedAnswer]
 
     def ask(self, question: str, session_id: UUID) -> tuple[Reply, UUID]:
         with self.connect() as conn:
             register_vector(conn)
-            reply = answer(
+            # O modelo escolhe uma resposta aprovada; não escreve texto (ADR 0005).
+            reply = selector.select(
                 question,
                 lambda q: search(conn, q, self.embed(q), self.embed.model_name),
                 self.llm,
                 self.min_similarity,
+                self.library,
             )
             # Se a gravação falhar, a exceção sobe e a API devolve 503: nada sai sem registro.
             return reply, record(conn, reply, session_id)
@@ -88,4 +93,6 @@ def build_copilot() -> Copilot:
     # Carrega o modelo de embeddings agora, ao subir, e não na primeira pergunta.
     embed("aquecimento")
     llm = OllamaClient(s.base_url, s.model, s.timeout_s, s.keep_alive, s.num_predict)
-    return Copilot(lambda: connect_db(conninfo), embed, llm, s.min_similarity)
+    # Lê e confere a biblioteca ao subir: arquivo com erro derruba a API, nunca vira resposta.
+    library = load_library()
+    return Copilot(lambda: connect_db(conninfo), embed, llm, s.min_similarity, library)
