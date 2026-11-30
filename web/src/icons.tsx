@@ -23,7 +23,9 @@ type IconName =
   | "refresh"
   | "chat"
   | "menu"
-  | "close";
+  | "close"
+  | "sun"
+  | "moon";
 
 const PATHS: Record<IconName, string[]> = {
   plus: ["M12 5v14", "M5 12h14"],
@@ -48,6 +50,11 @@ const PATHS: Record<IconName, string[]> = {
   chat: ["M4 5h16v11H9l-5 4z"],
   menu: ["M4 7h16M4 12h16M4 17h16"],
   close: ["M6 6l12 12M18 6 6 18"],
+  sun: [
+    "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+    "M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  ],
+  moon: ["M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"],
 };
 
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {

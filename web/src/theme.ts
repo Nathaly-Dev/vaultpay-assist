@@ -3,10 +3,10 @@
 
 export type Theme = "light" | "dark";
 
-export const THEMES: { value: Theme; label: string }[] = [
-  { value: "light", label: "Claro" },
-  { value: "dark", label: "Escuro" },
-];
+/** O botão de tema alterna entre os dois. */
+export function nextTheme(theme: Theme): Theme {
+  return theme === "dark" ? "light" : "dark";
+}
 
 const KEY = "vaultpay-assist-theme";
 
