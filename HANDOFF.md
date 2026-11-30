@@ -1,6 +1,6 @@
 # HANDOFF: VaultPay Assist
 
-Estado em **2026-11-13**. Leia isto antes de continuar. Regras de trabalho e comandos ficam no [`CLAUDE.md`](CLAUDE.md); a visão do produto, no [`README.md`](README.md).
+Estado em **2026-11-30**. Leia isto antes de continuar. Regras de trabalho e comandos ficam no [`CLAUDE.md`](CLAUDE.md); a visão do produto, no [`README.md`](README.md).
 
 ## Onde estamos
 
@@ -20,6 +20,8 @@ Estado em **2026-11-13**. Leia isto antes de continuar. Regras de trabalho e com
 |---|---|---|---|
 | (nenhum) | | | |
 
+**2026-11-30:** API e tela usam o atendente por escolha (ADR 0005); botão de tema, barras de rolagem e menu lateral ajustados. README reescrito como vitrine (demo com prints em `docs/img/`, resultado resumido, limitações e uso de IA); o diário de medições foi movido, sem alteração de texto, para `docs/avaliacao.md`. `gitleaks` limpo na mudança e nos 84 commits do histórico. **Falta antes de divulgar:** conferir o texto de "Como usei IA" (feito por mim, a Nathaly precisa confirmar que é verdade) e o repositório no GitHub (descrição, tópicos, fixar no perfil).
+
 **Mergeados em 2026-11-10:** design system #6 (+ tag `v0.3.0`, cópia do Assist conferida contra a tag: 20 arquivos iguais), Assist #14 (gaveta), #15 (v0.3.0 no Assist), #13 (conjunto de avaliação e linha de base) e #16 (busca híbrida). O CI da `main` passou depois de cada um. Antes do #13, a `main` com o #13 junto foi testada localmente (o CI dele era de antes do #14 e #15).
 
 **Cuidado aprendido:** depois de um erro 500 do GitHub num envio, o PR pode continuar apontando para o commit antigo mesmo com a branch certa (aconteceu no design system #6). Antes de mergear, comparar o commit do PR com o da branch; se diferirem, fechar e reabrir o PR e esperar o CI.
@@ -34,7 +36,7 @@ Design system: tags `v0.1.0` a `v0.4.0` publicadas; a `main` do Assist usa a **v
 
 **Linha de base (2026-10-30):**
 
-30 perguntas escritas pela Nathaly (22 com base, 8 sem), gabarito revisado por ela. `qwen3:4b-instruct`, prompt `answer-v1`, `MIN_SIMILARITY=0.80`:
+30 perguntas sugeridas pela IA e conferidas pela Nathaly (22 com base, 8 sem), gabarito revisado por ela. `qwen3:4b-instruct`, prompt `answer-v1`, `MIN_SIMILARITY=0.80`:
 
 - Decisão certa 25/30; respondeu sem base 1 (P013); encaminhou com base 4 (P010, P016, P017, P029); fonte certa 17/18; busca achou o artigo principal 18/22.
 - Causas: P016, P017 e P029 = **busca** ("consignado", "ações", "cobrança duplicada" não acham "empréstimo", "investimentos", "compra não reconhecida"); P010 = **modelo** (não trata "não atendemos por telefone" como resposta); P013 = modelo improvisou com o artigo de golpe.
@@ -52,8 +54,8 @@ Design system: tags `v0.1.0` a `v0.4.0` publicadas; a `main` do Assist usa a **v
 | API (`/chat`, `/handoff`, `/health`) | `api/` | revisão independente (9 achados corrigidos); mutação; validada com Qwen e banco reais; ADR 0002 |
 | Interface | `web/` | Vitest (lógica), mutação, rodada com API e Qwen reais, screenshots claro/escuro e PC; ADR 0003 |
 | Interface no celular | `web/` (PRs #14 e #15) e design system #6 | medido no navegador em 375×812, 360×640, 375×667, 900×560 e 1280×800 (sem rolar, um logo, botões 44 px); teste de que o `@media` só usa os tamanhos do design system; parte dos screenshots falhou (painel atrás de outra janela) e foi conferida pelo código da página |
-| Latência | `evaluation/latency.py` | README, seção Resultados |
-| Qualidade | `evaluation/run_eval.py`, `data/eval/` | linha de base acima; README, seção Resultados |
+| Latência | `evaluation/latency.py` | docs/avaliacao.md |
+| Qualidade | `evaluation/run_eval.py`, `data/eval/` | linha de base acima; docs/avaliacao.md |
 | CI | `.github/workflows/ci.yml` | lint, formato, migrations, fumaça, testes, pip-audit, front (tipos, testes, build, npm audit), gitleaks; actions fixadas por SHA |
 
 Contagem de testes: ver o CI. **Validado de verdade** só nesta máquina, com dados fictícios. Nada em nuvem ainda.
@@ -71,10 +73,10 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 4. 🙋 A Nathaly marca a planilha de revisão → publicar "texto correto: X/19" no README.
 5. Uma melhoria por vez, medida contra a linha de base (o resultado vira um arquivo novo em `data/eval/results/`):
    - ✅ busca híbrida (ADR 0004, PR #16): busca 18/22 → 21/22, decisão 25/30 → 27/30, fonte 17/18 → 20/20, sem base 1/8 igual; P016 e P029 resolvidas, P017 não (sem palavra em comum). Próximo passo do padrão: reranker, medido separado;
-   - ✅ prompts `answer-v2` e `answer-v3` medidos e **não adotados** (README, seção Resultados): o v2 não mudou nada; o v3 resolveu P010, mas passou a inventar negativas (sem base 1/8 → 3/8). Com este modelo, mexer no prompt troca um erro por outro; o padrão continua `answer-v1`. Não tentar outra versão de prompt sem uma ideia nova;
+   - ✅ prompts `answer-v2` e `answer-v3` medidos e **não adotados** (docs/avaliacao.md): o v2 não mudou nada; o v3 resolveu P010, mas passou a inventar negativas (sem base 1/8 → 3/8). Com este modelo, mexer no prompt troca um erro por outro; o padrão continua `answer-v1`. Não tentar outra versão de prompt sem uma ideia nova;
    - reranker (cross-encoder local, via `sentence-transformers`): modelo novo para baixar, então **proposta antes** (nome, origem, tamanho) e decisão registrada; medir também a latência; conferir antes se o artigo certo do P017 aparece entre os 20 candidatos;
    - decidir o destino da trava 1 (`MIN_SIMILARITY`) e se a trava 3 passa a conferir relevância da fonte;
-   - conjunto v2 com 100 perguntas **escritas pela Nathaly** (`data/eval/perguntas-v2.csv`, 50 com base e 50 sem; gabarito revisado por ela em 2026-11-13; decisões em `data/eval/README.md`). ✅ Medidor apontado para a v2; linha de base nela (README, seção Resultados): decisão 80/100, com base respondeu 46/50, **sem base encaminhou só 34/50** (16 respostas sem base, 11 perigosas ou inventadas), fonte 44/46. A trava 1 não separa os grupos (em 0,86 pegaria 7 dos 16 erros e derrubaria 14 das 46 certas). Reranker testado em 2026-11-15 e não adotado (números no ADR 0005; script e resultado ainda fora do repositório). ✅ Piloto do ADR 0005 (2026-11-15, 3 políticas): no recorte, sem base respondeu 16/46 → **7/46**, decisão 43/60 → 52/60, com base igual (13/14), tempo 11,3 → **2,8 s**; nenhuma resposta inventada. ✅ Biblioteca completa (71 respostas, 2026-11-15) nas 100 perguntas: decisão 80 → **82/100**, sem base respondeu 16 → **10/50**, com base respondeu 46 → 42/50, nenhuma resposta inventada, tempo 11,7 → **5,4 s** (90% até 7,9 s). Investigadas as 4 perdas: `select-v2` e 6 trechos recuperam as perguntas, mas sobem as respostas erradas entregues (11 → 13 e 11 → 14); fica `select-v1` com 4 trechos (ADR 0005). ✅ Medida "certas/erradas entregues" no medidor (2026-11-30), porque a "decisão certa" conta resposta errada como acerto no modo escolha; recalculada sobre os resultados salvos: 78/18, 81/11, 81/13 e 82/14, igual ao que o ADR 0005 já registrava. ✅ API e tela passaram a usar o atendente por escolha (2026-11-30, validado só nesta máquina; limite conhecido: a palavra "CPF" na pergunta faz o modelo escolher a resposta sobre CPF; causa na escolha, não na busca; `select-v3` tentado e não adotado, ver ADR 0005; falta medir com perguntas escritas por ela). Próximo, no ADR 0005 (o modelo escolhe, não escreve; várias perguntas por mensagem), em etapas: biblioteca revisada pela Nathaly, mensagens com várias perguntas escritas por ela, escolha medida na v2, separação em partes. Ainda faltam ataques de prompt injection;
+   - conjunto v2 com 100 perguntas **sugeridas pela IA, conferidas e ajustadas pela Nathaly** (autoria corrigida em 2026-11-30; antes constava "escritas pela Nathaly") (`data/eval/perguntas-v2.csv`, 50 com base e 50 sem; gabarito revisado por ela em 2026-11-13; decisões em `data/eval/README.md`). ✅ Medidor apontado para a v2; linha de base nela (docs/avaliacao.md): decisão 80/100, com base respondeu 46/50, **sem base encaminhou só 34/50** (16 respostas sem base, 11 perigosas ou inventadas), fonte 44/46. A trava 1 não separa os grupos (em 0,86 pegaria 7 dos 16 erros e derrubaria 14 das 46 certas). Reranker testado em 2026-11-15 e não adotado (números no ADR 0005; script e resultado ainda fora do repositório). ✅ Piloto do ADR 0005 (2026-11-15, 3 políticas): no recorte, sem base respondeu 16/46 → **7/46**, decisão 43/60 → 52/60, com base igual (13/14), tempo 11,3 → **2,8 s**; nenhuma resposta inventada. ✅ Biblioteca completa (71 respostas, 2026-11-15) nas 100 perguntas: decisão 80 → **82/100**, sem base respondeu 16 → **10/50**, com base respondeu 46 → 42/50, nenhuma resposta inventada, tempo 11,7 → **5,4 s** (90% até 7,9 s). Investigadas as 4 perdas: `select-v2` e 6 trechos recuperam as perguntas, mas sobem as respostas erradas entregues (11 → 13 e 11 → 14); fica `select-v1` com 4 trechos (ADR 0005). ✅ Medida "certas/erradas entregues" no medidor (2026-11-30), porque a "decisão certa" conta resposta errada como acerto no modo escolha; recalculada sobre os resultados salvos: 78/18, 81/11, 81/13 e 82/14, igual ao que o ADR 0005 já registrava. ✅ API e tela passaram a usar o atendente por escolha (2026-11-30, validado só nesta máquina; limite conhecido: a palavra "CPF" na pergunta faz o modelo escolher a resposta sobre CPF; causa na escolha, não na busca; `select-v3` tentado e não adotado, ver ADR 0005; falta medir com perguntas escritas por ela). Próximo, no ADR 0005 (o modelo escolhe, não escreve; várias perguntas por mensagem), em etapas: biblioteca revisada pela Nathaly, mensagens com várias perguntas escritas por ela, escolha medida na v2, separação em partes. Ainda faltam ataques de prompt injection;
 6. 🙋 Deepeval: decidido usar só na Fase 5, com a OpenAI como juiz.
 
 **C. Fase 5 (análise e demo)**
