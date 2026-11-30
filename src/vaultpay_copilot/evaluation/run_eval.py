@@ -125,6 +125,15 @@ def summarize(results: list[CaseResult]) -> dict:
         # O erro mais grave: responder o que a base não cobre (é onde mora a invenção).
         "respondeu_sem_base": [r.id for r in without if r.outcome == "answered"],
         "encaminhou_com_base": [r.id for r in with_answer if r.outcome != "answered"],
+        # O que o cliente de fato recebeu. A "decisão certa" engana no modo escolha: conta como
+        # acerto responder com a resposta errada a uma pergunta que tem base.
+        "certas_entregues": sum(r.source_ok is True for r in with_answer)
+        + sum(r.outcome != "answered" for r in without),
+        "erradas_entregues": [
+            r.id
+            for r in results
+            if r.outcome == "answered" and (not r.has_answer or r.source_ok is False)
+        ],
         "fonte_certa_quando_respondeu": share(
             sum(r.source_ok for r in answered_ok), len(answered_ok)
         ),
