@@ -3,6 +3,11 @@
 .env.*
 !.env.example
 
+# Arquivos de trabalho com a IA (ficam só na máquina, não no repositório público)
+.claude/
+CLAUDE.md
+HANDOFF.md
+
 # Python
 __pycache__/
 *.py[cod]

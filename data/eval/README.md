@@ -2,7 +2,7 @@
 
 A "prova" do atendente: perguntas de cliente com a resposta e a fonte certas. Serve para medir, na Fase 4, se ele responde certo, cita a fonte certa e diz "não sei" quando deve.
 
-**Quem escreve as perguntas é uma pessoa, não a IA.** Perguntas tiradas das políticas por um modelo usam as mesmas palavras dos documentos, e a busca acerta fácil: a nota sairia boa e enganosa.
+**Cuidado com perguntas que repetem o texto das políticas.** Perguntas tiradas das políticas por um modelo tendem a usar as mesmas palavras dos documentos, e a busca acerta fácil: a nota sairia boa e enganosa. Neste projeto as perguntas (30 e 100) foram **sugeridas pela IA e conferidas e ajustadas pela Nathaly**, então esse risco continua e é uma limitação da medição.
 
 ## Como preencher `perguntas-v1.csv`
 

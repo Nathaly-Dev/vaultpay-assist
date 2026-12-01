@@ -255,7 +255,7 @@ Uso o Claude Code como mentor técnico e para escrever código, sempre sob a min
 
 - **A IA** propõe alternativas com prós e contras, escreve código, testes e documentação, sugere as perguntas de avaliação, rascunha o gabarito e as respostas aprovadas, roda as medições e aponta o que deu errado.
 - **Eu** defini o problema e o escopo; aprovei cada decisão de arquitetura antes do código (banco, busca híbrida, respostas aprovadas); **li e conferi as 100 perguntas de avaliação sugeridas pela IA**, ajustei palavras, reescrevi três e revisei o gabarito linha por linha; **revisei e aprovei, em blocos, as 71 respostas da biblioteca**; escolhi o caminho "o modelo escolhe, não escreve" depois de ver as alternativas; e decidi o que não adotar (prompts e rerankers medidos e descartados).
-- **Como a gente confere:** testes, lint e `gitleaks` no CI; testes de mutação em partes críticas; uma revisão independente da API (9 achados, todos corrigidos); e medição antes e depois de cada mudança, com a regra de nunca ajustar a prova ao resultado.
+- **Como a gente confere:** testes, lint e `gitleaks` no CI; testes de mutação feitos à mão em partes críticas (sem ferramenta automática); uma revisão da API por outra instância do mesmo modelo, com contexto limpo (9 achados, todos corrigidos); e medição antes e depois de cada mudança, com a regra de nunca ajustar a prova ao resultado.
 
 Nada neste repositório foi feito para impressionar: o que não funcionou (prompts v2 e v3, rerankers, a hipótese errada sobre o CPF) está registrado, com o motivo.
 
