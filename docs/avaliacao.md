@@ -95,3 +95,20 @@ O gargalo é o modelo: a busca é cerca de 400 vezes mais rápida. O que mudou c
 - **`LLM_KEEP_ALIVE=30m`** (padrão agora): o Ollama mantém o modelo na memória por 30 min em vez de 5, evitando os ~9 s de carga quando a pausa entre perguntas fica nesse intervalo. Custo: ~3 GB de RAM ocupados.
 - **`LLM_NUM_PREDICT` (teto de tokens): sem ganho.** Com teto de 512, a mediana foi 9,6 s (dentro da variação) e nenhum resultado mudou: as respostas já são curtas. Fica desligado, porque um teto baixo cortaria resposta longa válida.
 - **Banco por `127.0.0.1` em vez de `localhost`:** no Windows, `localhost` tentava antes o IPv6, onde o Docker não escuta, e cada conexão esperava o tempo limite. Medido pela API (3 perguntas e o `/health`, uma vez): o `/health` caiu de 5,3 s para 0,27 s e cada pergunta ficou ~5 s mais rápida; a suíte de testes caiu de 75 s para 5 s.
+
+## De onde vêm as 11 respostas erradas entregues (2026-12-01)
+
+Pergunta que motivou a análise: o erro vem da busca ou da escolha da resposta? Cálculo feito sobre o resultado salvo de 2026-11-15 (`select-v1`, 4 trechos, 71 respostas, 100 perguntas), sem rodar o modelo de novo. "Errada entregue" = respondeu uma pergunta sem base, ou respondeu com a resposta errada a uma pergunta com base (mesma regra do medidor).
+
+| Tipo | Quantas | Perguntas |
+|---|---|---|
+| Pergunta **sem base** que recebeu a resposta de um assunto vizinho | 10 | P013, P036, P045, P047, P048, P054, P056, P062, P065, P071 |
+| Pergunta **com base**, artigo achado pela busca, mas resposta escolhida errada | 1 | P053 |
+| Erro causado pela busca não achar o artigo | 0 | |
+
+Leitura:
+
+- O erro dominante é o modelo **não reconhecer que nenhuma resposta serve** e encaminhar. Nas perguntas sem base a busca sempre devolve algo parecido, então "achou ou não achou" não se aplica; o problema é a decisão de responder.
+- A busca não achou o artigo principal em 6 de 50 perguntas com base (44/50, 88%). Isso não virou resposta errada entregue; aparece como encaminhamento desnecessário (8 perguntas com base foram encaminhadas: P010, P017, P018, P046, P064, P077, P081, P085).
+- **Não verificado:** quais dessas 8 encaminhadas foram falha de busca e quais foram decisão do modelo.
+- Os 10 casos sem base reforçam a hipótese de que uma trava que confira se a resposta escolhida realmente cobre a pergunta (item da seção G do HANDOFF) tem mais a ganhar do que mexer na busca.
