@@ -31,12 +31,6 @@ Estado em **2026-12-01**. Leia isto antes de continuar. Regras de trabalho e com
 - Mergeados: #9 (Assist com números e 18 prints novos; Next.js 16.4.3 para 16.4.6, porque a 16.4.3 se recusava a compilar por 7 avisos de segurança), #10 (situação "Em desenvolvimento" e a frase "erradas entregues caíram de 18 para 11" no currículo) e #11 (currículo sincronizado com GitHub e LinkedIn, feito em outra sessão). O currículo no ar é essa versão nova (PDF PT e EN).
 - Aberto: 7 avisos moderados só de ferramenta de desenvolvimento (`@typescript-eslint`). O `CLAUDE.md` do portfólio tem uma alteração da Nathaly sem commit: **não mexer**.
 
-**LinkedIn** (a Nathaly aprova o texto exato de cada post; a publicação é feita pelo Chrome conectado, abrindo o editor, anexando por upload e conferindo na tela; nunca digitar senha)
-- Post 1 (3 imagens: computador claro, escuro e celular): **publicado em 2026-11-30**, https://www.linkedin.com/feed/update/urn:li:activity:7533240188056227841/
-- Post 2 (vídeo do Assist, texto com o parágrafo "ainda não cheguei no resultado que eu esperava" e os outros dois projetos da VaultPay): **agendado para 2026-11-30 às 20:00**.
-- Post curto de vaga (currículo em imagem com texto alternativo, mais links do PDF, portfólio e GitHub): **agendado para 2026-12-01 às 09:00**.
-- Vídeo do portfólio (como funciona, o design, a experiência de fazer): **planejado para 2026-12-01 à noite e ainda não produzido**. Fluxo que funcionou no Assist: eu gravo a tela com o Edge sem janela, a Nathaly grava a voz (uma frase por vez, no Gravador de Som), eu trato o áudio com `ffmpeg`, encaixo cada frase no momento certo e ela aprova antes de postar. Roteiro de partida (frases que o portfólio realmente sustenta): 1) apresentação; 2) PT e EN, tema claro e escuro, computador e celular; 3) página de cada projeto com galeria, como funciona e resultados medidos; 4) design com poucas regras, tokens e cada seção cabendo numa tela; 5) sem rastreador nem cookie, fontes no próprio site; 6) **a frase dela sobre a experiência**; 7) chamada para o link e o GitHub.
-- **Conferir no LinkedIn se os dois agendados saíram** (editor, relógio, aba "Agendamento realizado").
 - Vídeo aprovado do Assist: `C:\Users\Nathaly\Videos\vaultpay-assist-demo-final-2.mp4` (56 s, voz dela). Os outros arquivos da pasta `Vídeos` são versões antigas.
 
 **Só ela pode fazer:** a segurança das próprias contas (pendência já avisada no chat; não detalhar aqui, porque este repositório é público); ativar "Aberta a oportunidades" no perfil; marcar as planilhas de revisão; proteção de branch nos dois repositórios.
@@ -121,7 +115,7 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 **G. Próximos passos técnicos** (depois do envio dos currículos; uma melhoria por vez, medida)
 - **G1. Suíte de ataques de injeção de prompt** (10 a 20 casos, teste automático). Hoje só houve um teste à mão (foi encaminhado). Recomendada primeiro: segurança de IA conta muito para a vaga.
 - **G2. Medir o limite da palavra "CPF".** "Meu CPF foi usado numa compra que não fiz" recebe a resposta sobre o chat mascarar CPF (R051). Hipótese inicial refutada: o `[CPF]` **não** atrapalha a busca (o artigo certo vem em 1º); o erro é a **escolha do modelo** quando a palavra "CPF" aparece (sem a palavra ele escolhe a R025, certa). `select-v3` (escolher pela intenção) não corrigiu. Medir com perguntas com dado pessoal (sugeridas pela IA, conferidas pela Nathaly) antes de mexer de novo.
-- **G2b. Separar as 11 respostas erradas entregues por causa** (busca não trouxe o artigo × modelo escolheu errado × pergunta sem base que recebeu resposta vizinha). Motivo: feedback no LinkedIn (2026-12-01, Leonardo Pacheco) perguntou se o erro vem da recuperação ou da escolha. Hoje só o caso do CPF está diagnosticado (escolha); não há proporção medida. Fazer junto com o G2, sobre os resultados salvos em `data/eval/results/`, sem rodar o modelo de novo se não for preciso; o resultado vira uma tabela em `docs/avaliacao.md`.
+- **G2b. ✅ Separar as 11 respostas erradas entregues por causa** (2026-12-01, tabela em `docs/avaliacao.md`): 10 são perguntas sem base que receberam resposta vizinha, 1 é erro de escolha com o artigo achado (P053), 0 são falha de busca. Falta verificar, nas 8 perguntas com base encaminhadas, quais foram falha de busca.
 - **G3. Várias perguntas por mensagem** (separar, escolher a resposta de cada parte, encaminhar só o que não tem base): é a maior mudança e o pedido original da Nathaly.
 - **G4. Modelo maior** (custo: tempo; a meta é até 10 s por resposta).
 - **G5. Revisão independente do texto das 71 respostas** e as planilhas de revisão ainda sem marcar.
@@ -139,7 +133,6 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 - Trocar de branch muda a tela que o servidor do Vite mostra: branch criada antes de 2026-11-10 pode não ter a gaveta nem a v0.3.0.
 
 - **Ferramentas desta sessão, fora do repositório:** `gitleaks` (winget, uso local: `gitleaks git --staged` e `gitleaks git .`), `ffmpeg` 9.1 (winget `Gyan.FFmpeg`, para montar vídeos) e um ambiente Python separado com `faster-whisper` (modelo `base`, só para transcrever gravações e conferir o que foi dito) na pasta temporária da sessão. Os scripts de captura de tela, PDF, vídeo e áudio também ficaram na pasta temporária (`scratchpad`), **não versionados e podem sumir**: se for refazer, recriar (Edge sem janela via protocolo de depuração; nenhuma dependência nova no projeto).
-- **Chrome com a extensão conectada** (ferramentas `claude-in-chrome`): é o que publica e agenda no LinkedIn pela sessão dela. Upload de arquivo só de pastas que a sessão pode ler (copiar para a pasta temporária antes).
 - Gravações de voz da Nathaly: `Documentos\Gravações de Som` (vários takes; os usados foram escolhidos por transcrição e medidas). Nada disso vai para o Git.
 
 ## Decisões que não estão óbvias no código
@@ -231,6 +224,6 @@ O Ollama precisa estar aberto (ícone de lhama perto do relógio).
 - Teste de mutação nas partes críticas; nunca contar uma mutação que não foi aplicada de verdade (e conferir que é do código atual).
 - Downloads e instalações: dizer nome, origem e tamanho antes; instaladores (`.exe`) ela mesma executa.
 - Ela é visual: propostas de tela como rascunho desenhado, poucas opções por vez; crítica sincera quando ela pedir.
-- **Publicar em nome dela (LinkedIn, GitHub, merges):** só com o "sim" dela ao **texto exato**; mostrar o texto antes; conferir na tela antes de clicar em publicar; dizer o que foi publicado ou agendado e como desfazer. Agendamento é a opção padrão para espaçar posts (ela aceita vários por dia, quer encher o perfil).
+- **Publicar em nome dela (GitHub, merges):** só com o "sim" dela; mostrar o que vai ser publicado antes e dizer o que foi feito e como desfazer.
 - **Honestidade acima de tudo:** declarar o uso de IA, os limites e o que não foi verificado; corrigir em todos os arquivos quando um fato público estiver errado (aconteceu com a autoria das perguntas) e deixar o rastro ("antes constava ...").
 - Quem escreve voz e experiência pessoal é ela. Não clonar a voz: gravar de novo é mais rápido e soa melhor.
