@@ -1,1 +1,1 @@
-"""Avaliação (Deepeval): taxa de alucinação e % de respostas com fonte."""
+"""Avaliação: decisão certa, fonte certa, busca e respostas erradas entregues."""
