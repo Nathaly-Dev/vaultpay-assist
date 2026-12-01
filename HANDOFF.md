@@ -1,6 +1,6 @@
 # HANDOFF: VaultPay Assist
 
-Estado em **2026-11-30**. Leia isto antes de continuar. Regras de trabalho e comandos ficam no [`CLAUDE.md`](CLAUDE.md); a visão do produto, no [`README.md`](README.md).
+Estado em **2026-12-01**. Leia isto antes de continuar. Regras de trabalho e comandos ficam no [`CLAUDE.md`](CLAUDE.md); a visão do produto, no [`README.md`](README.md).
 
 ## Onde estamos
 
@@ -10,9 +10,9 @@ Estado em **2026-11-30**. Leia isto antes de continuar. Regras de trabalho e com
 | 1. Ingestão das políticas | ✅ mergeada |
 | 2. RAG (tapa-dados, busca, três travas, gravação) | ✅ mergeada |
 | 3. API (FastAPI) | ✅ mergeada (PR #10) |
-| Interface do chat (expansão aprovada) | ✅ mergeada (PRs #11, #12, #14 e #15: celular e design system v0.3.0) |
-| 4. Avaliação | 🚧 conjunto, linha de base (#13) e busca híbrida (#16) mergeados; prompts v2 e v3 medidos e não adotados; faltam revisão do texto e as próximas melhorias (item B) |
-| 5. Análise e demo | ⬜ não começada |
+| Interface do chat (expansão aprovada) | ✅ mergeada (PRs #11, #12, #14, #15; atendente por escolha no #27; botão de tema, barras de rolagem e menu em #28 a #31) |
+| 4. Avaliação | ✅ conjunto v2 (100 perguntas), medidor com certas e erradas entregues, busca híbrida, atendente por escolha (ADR 0005), rerankers medidos e não adotados. 🚧 faltam a revisão do texto das respostas (planilhas) e as melhorias da seção G |
+| 5. Análise e demo | ⬜ análise dos encaminhamentos e aplicação inteira no Docker não começaram; a demo em vídeo e os prints existem (ver Divulgação) |
 
 ### Branches e PRs abertos
 
@@ -20,7 +20,26 @@ Estado em **2026-11-30**. Leia isto antes de continuar. Regras de trabalho e com
 |---|---|---|---|
 | (nenhum) | | | |
 
-**2026-11-30:** API e tela usam o atendente por escolha (ADR 0005); botão de tema, barras de rolagem e menu lateral ajustados. README reescrito como vitrine (demo com prints em `docs/img/`, resultado resumido, limitações e uso de IA); o diário de medições foi movido, sem alteração de texto, para `docs/avaliacao.md`. `gitleaks` limpo na mudança e nos 84 commits do histórico. **Falta antes de divulgar:** conferir o texto de "Como usei IA" (feito por mim, a Nathaly precisa confirmar que é verdade) e o repositório no GitHub (descrição, tópicos, fixar no perfil).
+### Divulgação (2026-11-30 e 2026-12-01)
+
+**Código (repositório `Nathaly-Dev/vaultpay-assist`, renomeado de `vaultpay-support-copilot`; o pacote Python continua `vaultpay_copilot`)**
+- Mergeados: #27 (API e tela passam a usar o atendente por escolha, ADR 0005), #28 a #31 (barras de rolagem finas e sem setas, botão de tema redondo, menu lateral com rodapé fixo em tela baixa), #32 (README de vitrine com demo, resultado resumido, limitações e "Como usei IA"; diário de medições em `docs/avaliacao.md`; prints em `docs/img/`) e #33 (script dos rerankers, versionado e reproduzido). Nenhum PR aberto. `gitleaks` limpo nos 84 commits do histórico.
+- Descrição e 10 tópicos configurados no GitHub; a Nathaly fixou o `vaultpay-assist` e o `vaultpay-design-system` no perfil.
+- **Autoria (nunca escrever "escritas por ela"):** as perguntas de avaliação (30 e 100) foram **sugeridas pela IA e conferidas e ajustadas pela Nathaly** (três reescritas por ela: P063, P090 e P092); as 71 respostas da biblioteca foram rascunhadas pela IA e aprovadas por ela em blocos. README, `docs/avaliacao.md`, `data/eval/README.md` e ADR 0005 já dizem isso.
+
+**Portfólio** (repositório `Nathaly-Dev/portfolio`, pasta `C:\Users\Nathaly\Desktop\portfolio-nathaly`, site https://portfolio-nathaly-omega.vercel.app; as regras dele estão no `CLAUDE.md` e no `HANDOFF.md` dessa pasta)
+- Mergeados: #9 (Assist com números e 18 prints novos; Next.js 16.4.3 para 16.4.6, porque a 16.4.3 se recusava a compilar por 7 avisos de segurança), #10 (situação "Em desenvolvimento" e a frase "erradas entregues caíram de 18 para 11" no currículo) e #11 (currículo sincronizado com GitHub e LinkedIn, feito em outra sessão). O currículo no ar é essa versão nova (PDF PT e EN).
+- Aberto: 7 avisos moderados só de ferramenta de desenvolvimento (`@typescript-eslint`). O `CLAUDE.md` do portfólio tem uma alteração da Nathaly sem commit: **não mexer**.
+
+**LinkedIn** (a Nathaly aprova o texto exato de cada post; a publicação é feita pelo Chrome conectado, abrindo o editor, anexando por upload e conferindo na tela; nunca digitar senha)
+- Post 1 (3 imagens: computador claro, escuro e celular): **publicado em 2026-11-30**, https://www.linkedin.com/feed/update/urn:li:activity:7533240188056227841/
+- Post 2 (vídeo do Assist, texto com o parágrafo "ainda não cheguei no resultado que eu esperava" e os outros dois projetos da VaultPay): **agendado para 2026-11-30 às 20:00**.
+- Post curto de vaga (currículo em imagem com texto alternativo, mais links do PDF, portfólio e GitHub): **agendado para 2026-12-01 às 09:00**.
+- Vídeo do portfólio (como funciona, o design, a experiência de fazer): **planejado para 2026-12-01 à noite e ainda não produzido**. Fluxo que funcionou no Assist: eu gravo a tela com o Edge sem janela, a Nathaly grava a voz (uma frase por vez, no Gravador de Som), eu trato o áudio com `ffmpeg`, encaixo cada frase no momento certo e ela aprova antes de postar. Roteiro de partida (frases que o portfólio realmente sustenta): 1) apresentação; 2) PT e EN, tema claro e escuro, computador e celular; 3) página de cada projeto com galeria, como funciona e resultados medidos; 4) design com poucas regras, tokens e cada seção cabendo numa tela; 5) sem rastreador nem cookie, fontes no próprio site; 6) **a frase dela sobre a experiência**; 7) chamada para o link e o GitHub.
+- **Conferir no LinkedIn se os dois agendados saíram** (editor, relógio, aba "Agendamento realizado").
+- Vídeo aprovado do Assist: `C:\Users\Nathaly\Videos\vaultpay-assist-demo-final-2.mp4` (56 s, voz dela). Os outros arquivos da pasta `Vídeos` são versões antigas.
+
+**Só ela pode fazer:** a segurança das próprias contas (pendência já avisada no chat; não detalhar aqui, porque este repositório é público); ativar "Aberta a oportunidades" no perfil; marcar as planilhas de revisão; proteção de branch nos dois repositórios.
 
 **Mergeados em 2026-11-10:** design system #6 (+ tag `v0.3.0`, cópia do Assist conferida contra a tag: 20 arquivos iguais), Assist #14 (gaveta), #15 (v0.3.0 no Assist), #13 (conjunto de avaliação e linha de base) e #16 (busca híbrida). O CI da `main` passou depois de cada um. Antes do #13, a `main` com o #13 junto foi testada localmente (o CI dele era de antes do #14 e #15).
 
@@ -74,7 +93,8 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 5. Uma melhoria por vez, medida contra a linha de base (o resultado vira um arquivo novo em `data/eval/results/`):
    - ✅ busca híbrida (ADR 0004, PR #16): busca 18/22 → 21/22, decisão 25/30 → 27/30, fonte 17/18 → 20/20, sem base 1/8 igual; P016 e P029 resolvidas, P017 não (sem palavra em comum). Próximo passo do padrão: reranker, medido separado;
    - ✅ prompts `answer-v2` e `answer-v3` medidos e **não adotados** (docs/avaliacao.md): o v2 não mudou nada; o v3 resolveu P010, mas passou a inventar negativas (sem base 1/8 → 3/8). Com este modelo, mexer no prompt troca um erro por outro; o padrão continua `answer-v1`. Não tentar outra versão de prompt sem uma ideia nova;
-   - reranker (cross-encoder local, via `sentence-transformers`): modelo novo para baixar, então **proposta antes** (nome, origem, tamanho) e decisão registrada; medir também a latência; conferir antes se o artigo certo do P017 aparece entre os 20 candidatos;
+   - ✅ rerankers (`mmarco-mMiniLMv2` e `bge-reranker-v2-m3`) medidos e **não adotados** (ADR 0005); script, testes e resultado no repositório e reproduzidos em 2026-11-30 (`evaluation/compare_rerankers.py`, PR #33); o experimento precisa de PyTorch e dos pesos (~2,7 GB, `download_rerankers`), por isso não roda no CI;
+   - ✅ atendente por escolha (ADR 0005, PRs #22 a #27): o modelo escolhe entre 71 respostas aprovadas em vez de escrever. Nas 100 perguntas: certas entregues 78 → 81, erradas entregues 18 → 11, tempo mediano 11,7 s → 5,4 s. `select-v2` e 6 trechos foram medidos e não adotados;
    - decidir o destino da trava 1 (`MIN_SIMILARITY`) e se a trava 3 passa a conferir relevância da fonte;
    - conjunto v2 com 100 perguntas **sugeridas pela IA, conferidas e ajustadas pela Nathaly** (autoria corrigida em 2026-11-30; antes constava "escritas pela Nathaly") (`data/eval/perguntas-v2.csv`, 50 com base e 50 sem; gabarito revisado por ela em 2026-11-13; decisões em `data/eval/README.md`). ✅ Medidor apontado para a v2; linha de base nela (docs/avaliacao.md): decisão 80/100, com base respondeu 46/50, **sem base encaminhou só 34/50** (16 respostas sem base, 11 perigosas ou inventadas), fonte 44/46. A trava 1 não separa os grupos (em 0,86 pegaria 7 dos 16 erros e derrubaria 14 das 46 certas). Reranker testado em 2026-11-15 e não adotado (números no ADR 0005; script e resultado no repositório desde 2026-11-30, reproduzidos com os mesmos números). ✅ Piloto do ADR 0005 (2026-11-15, 3 políticas): no recorte, sem base respondeu 16/46 → **7/46**, decisão 43/60 → 52/60, com base igual (13/14), tempo 11,3 → **2,8 s**; nenhuma resposta inventada. ✅ Biblioteca completa (71 respostas, 2026-11-15) nas 100 perguntas: decisão 80 → **82/100**, sem base respondeu 16 → **10/50**, com base respondeu 46 → 42/50, nenhuma resposta inventada, tempo 11,7 → **5,4 s** (90% até 7,9 s). Investigadas as 4 perdas: `select-v2` e 6 trechos recuperam as perguntas, mas sobem as respostas erradas entregues (11 → 13 e 11 → 14); fica `select-v1` com 4 trechos (ADR 0005). ✅ Medida "certas/erradas entregues" no medidor (2026-11-30), porque a "decisão certa" conta resposta errada como acerto no modo escolha; recalculada sobre os resultados salvos: 78/18, 81/11, 81/13 e 82/14, igual ao que o ADR 0005 já registrava. ✅ API e tela passaram a usar o atendente por escolha (2026-11-30, validado só nesta máquina; limite conhecido: a palavra "CPF" na pergunta faz o modelo escolher a resposta sobre CPF; causa na escolha, não na busca; `select-v3` tentado e não adotado, ver ADR 0005; falta medir com perguntas escritas por ela). Próximo, no ADR 0005 (o modelo escolhe, não escreve; várias perguntas por mensagem), em etapas: biblioteca revisada pela Nathaly, mensagens com várias perguntas escritas por ela, escolha medida na v2, separação em partes. Ainda faltam ataques de prompt injection;
 6. 🙋 Deepeval: decidido usar só na Fase 5, com a OpenAI como juiz.
@@ -87,7 +107,7 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 
 **D. Documentação e Definition of Done**
 11. `docs/security.md`: classificação dos dados, mini threat model, retenção, plano de incidente.
-12. README final: demo (GIF ou prints com dados fictícios), arquitetura atualizada, resultados de qualidade e latência, "Como usei IA", limitações.
+12. ✅ README final de vitrine (2026-11-30, PR #32): demo com prints, resultado resumido, arquitetura, decisões, segurança, limitações e "Como usei IA". Falta só a revisão final antes de uma versão `v1.0.0`.
 13. `.gitattributes` (fim dos avisos de LF/CRLF), `CHANGELOG.md` e tag `v1.0.0`.
 
 **E. Interface (rodada pequena)**
@@ -97,6 +117,14 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 17. Página de resultados (a dos prints de 2026-11-04): o cartão de latência está sem o número grande; trocar "83%" por contagem; acrescentar o antes → depois da busca híbrida. (Não está neste repositório.)
 
 **F. Aula final** (combinado: não fechar o projeto sem ela) → ver a seção abaixo.
+
+**G. Próximos passos técnicos** (depois do envio dos currículos; uma melhoria por vez, medida)
+- **G1. Suíte de ataques de injeção de prompt** (10 a 20 casos, teste automático). Hoje só houve um teste à mão (foi encaminhado). Recomendada primeiro: segurança de IA conta muito para a vaga.
+- **G2. Medir o limite da palavra "CPF".** "Meu CPF foi usado numa compra que não fiz" recebe a resposta sobre o chat mascarar CPF (R051). Hipótese inicial refutada: o `[CPF]` **não** atrapalha a busca (o artigo certo vem em 1º); o erro é a **escolha do modelo** quando a palavra "CPF" aparece (sem a palavra ele escolhe a R025, certa). `select-v3` (escolher pela intenção) não corrigiu. Medir com perguntas com dado pessoal (sugeridas pela IA, conferidas pela Nathaly) antes de mexer de novo.
+- **G3. Várias perguntas por mensagem** (separar, escolher a resposta de cada parte, encaminhar só o que não tem base): é a maior mudança e o pedido original da Nathaly.
+- **G4. Modelo maior** (custo: tempo; a meta é até 10 s por resposta).
+- **G5. Revisão independente do texto das 71 respostas** e as planilhas de revisão ainda sem marcar.
+- Depois: item 7 a 10 da Fase 5 (análise dos encaminhamentos, Docker de um comando) e o item 13.
 
 ## Ambiente local desta máquina (não está no código)
 
@@ -108,6 +136,10 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 - O banco tem conversas de teste fictícias dos testes manuais da API e da interface.
 - `.claude/launch.json` (não commitado) sobe a tela (`web`) e a vitrine do design system (`design-system`) no painel de navegador do app. O Vite da tela fica na 5173 mesmo quando o painel diz 5174.
 - Trocar de branch muda a tela que o servidor do Vite mostra: branch criada antes de 2026-11-10 pode não ter a gaveta nem a v0.3.0.
+
+- **Ferramentas desta sessão, fora do repositório:** `gitleaks` (winget, uso local: `gitleaks git --staged` e `gitleaks git .`), `ffmpeg` 9.1 (winget `Gyan.FFmpeg`, para montar vídeos) e um ambiente Python separado com `faster-whisper` (modelo `base`, só para transcrever gravações e conferir o que foi dito) na pasta temporária da sessão. Os scripts de captura de tela, PDF, vídeo e áudio também ficaram na pasta temporária (`scratchpad`), **não versionados e podem sumir**: se for refazer, recriar (Edge sem janela via protocolo de depuração; nenhuma dependência nova no projeto).
+- **Chrome com a extensão conectada** (ferramentas `claude-in-chrome`): é o que publica e agenda no LinkedIn pela sessão dela. Upload de arquivo só de pastas que a sessão pode ler (copiar para a pasta temporária antes).
+- Gravações de voz da Nathaly: `Documentos\Gravações de Som` (vários takes; os usados foram escolhidos por transcrição e medidas). Nada disso vai para o Git.
 
 ## Decisões que não estão óbvias no código
 
@@ -123,6 +155,11 @@ Em ordem. Cada item é um PR (ou uma decisão da Nathaly, marcada com 🙋).
 - **Interface em React** (ADR 0003) com peças em CSS no design system, para Insights e Triage usarem as mesmas. A cópia do design system em `web/src/design-system/` é conferida por SHA-256 e nunca editada.
 - **Conversas salvas só na aba** (decisão da Nathaly): `sessionStorage`, 15 min após a última mensagem, até 10 conversas, só texto mascarado. Descartados: `localStorage` e histórico no servidor (sem login, seria vazamento).
 - **Gitleaks:** `.gitleaks.toml` com exceção **só** para `web/src/design-system.manifest.json` (hashes SHA-256 confundidos com chave); um token falso de teste continua sendo pego.
+
+- **O modelo escolhe, não escreve (ADR 0005).** A API e a tela usam `rag/selector.py` com `select-v1` e 4 trechos; a biblioteca é `data/answers/respostas-v2.csv` (71 respostas, imutável depois de usada: mudou, vira v3). O atendente antigo (`rag/assistant.py`, `answer-v1`) continua como linha de base da avaliação (`run_eval` sem `--escolha`). Mudar o prompt = arquivo novo e `PROMPT_VERSION` novo.
+- **"Decisão certa" engana no modo escolha** (conta como acerto responder errado a uma pergunta com base): usar **certas e erradas entregues** (`resumo.certas_entregues` e `resumo.erradas_entregues`).
+- **Limite conhecido, público:** a palavra "CPF" na pergunta pode levar à resposta errada (ver G2). Está no README em "Limitações".
+- **Texto público é só o que está provado.** Número do README ou do post vem de uma execução reproduzível; o que não foi medido diz "não medido ainda"; nada de tecnologia que o projeto não usa (Deepeval, Pandas, LangChain e OpenAI **não** são usados até agora).
 
 ## Débitos conhecidos (além da lista "Para concluir")
 
@@ -148,7 +185,7 @@ A Nathaly preferiu seguir construindo e entender tudo **no fim**, numa apresenta
 - API: factory e injeção de dependência; formato único de erro; falhar fechado (503); `/handoff` sem modelo.
 - Borda: limite de corpo, limite por IP (janela deslizante), uma pergunta por vez, headers de segurança, log sem dado pessoal, `X-Forwarded-For`.
 - Latência x vazão; `localhost` x `127.0.0.1`; por que streaming não combina com as travas; medir antes de otimizar.
-- Avaliação: conjunto escrito por pessoa, "a resposta é não ainda é resposta", medir busca separada do modelo, linha de base.
+- Avaliação: conjunto sugerido pela IA e conferido por ela, "a resposta é não ainda é resposta", medir busca separada do modelo, linha de base.
 - Prompts v2 e v3: o nome do campo também é instrução (`answerable` lido como "a coisa existe"); responder mais (cobertura) custa errar mais (precisão).
 - Busca híbrida: busca por significado x por palavra, raiz das palavras e acento, junção por posição (RRF) e por que não somar notas; reranker como próximo passo; busca melhor não elimina alucinação sozinha.
 - Responsivo: tamanhos de tela combinados, `<dialog>` (Esc, foco preso e devolvido), o evento `close` atrasado que fechava a gaveta reaberta.
@@ -163,6 +200,7 @@ docker compose up -d                                                    # abra o
 PYTHONPATH=src .venv/Scripts/python -m vaultpay_copilot.api              # API em 127.0.0.1:8000
 cd web && npm ci --ignore-scripts && npm run dev                         # tela em 127.0.0.1:5173
 PYTHONPATH=src .venv/Scripts/python -m vaultpay_copilot.evaluation.latency   # mede a latência
+PYTHONPATH=src .venv/Scripts/python -m vaultpay_copilot.evaluation.run_eval --escolha   # mede o atendente por escolha nas 100 perguntas (o resultado vai para data/eval/results/)
 ```
 
 O Ollama precisa estar aberto (ícone de lhama perto do relógio).
@@ -177,6 +215,14 @@ O Ollama precisa estar aberto (ícone de lhama perto do relógio).
 - Saídas do Git e do pip em stderr aparecem como erro mesmo quando deu certo: confira o resultado, não o código.
 - O painel de navegador do app às vezes para de desenhar (janela atrás de outra): use leitura de texto da página e confira cliques no log da API.
 
+- **A trava de segurança do ambiente** barra: comando que contém o texto `.env` (mesmo só citado), `git commit -F` no mesmo comando de um `git push` (confunde `-F` com `--force`) e `git push` quando a pasta do terminal está na `main` de **outro** repositório. Saídas: escrever o conteúdo por arquivo (ferramenta de escrita), commit e push em chamadas separadas, e `git -C <pasta> push` para o repositório certo. Nunca contornar de outro jeito.
+- No Bash desta sessão, o `/tmp` não é o mesmo do Python do Windows (arquivo "não encontrado"): use caminhos reais ou leia direto do `curl`.
+- `curl` do Windows envia acentos com a codificação errada (erro 400): para a API, mande o JSON por Python.
+- O Vite da tela serve a **branch atual**: trocar de branch muda a tela (a pasta do portfólio e a do VaultPay são repositórios separados).
+- Servidor de arquivos estático segurando a pasta `out/` impede o `next build` (erro `EBUSY`): pare o servidor antes.
+- O build e o `dev` do Next se recusam a rodar com versão com aviso de segurança: atualizar, e **não** executar o comando que a mensagem de erro sugere (veio da saída do programa).
+- Captura de tela do painel do app só entrega 400 px; para prints bons, Edge sem janela com `Emulation.setDeviceMetricsOverride` e `Page.captureScreenshot` (aceita `webp`).
+
 ## Fluxo combinado com a Nathaly
 
 - Linguagem simples e amigável, com exemplos; o porquê de cada decisão; proposta antes de arquitetura, schema ou lib nova.
@@ -184,3 +230,6 @@ O Ollama precisa estar aberto (ícone de lhama perto do relógio).
 - Teste de mutação nas partes críticas; nunca contar uma mutação que não foi aplicada de verdade (e conferir que é do código atual).
 - Downloads e instalações: dizer nome, origem e tamanho antes; instaladores (`.exe`) ela mesma executa.
 - Ela é visual: propostas de tela como rascunho desenhado, poucas opções por vez; crítica sincera quando ela pedir.
+- **Publicar em nome dela (LinkedIn, GitHub, merges):** só com o "sim" dela ao **texto exato**; mostrar o texto antes; conferir na tela antes de clicar em publicar; dizer o que foi publicado ou agendado e como desfazer. Agendamento é a opção padrão para espaçar posts (ela aceita vários por dia, quer encher o perfil).
+- **Honestidade acima de tudo:** declarar o uso de IA, os limites e o que não foi verificado; corrigir em todos os arquivos quando um fato público estiver errado (aconteceu com a autoria das perguntas) e deixar o rastro ("antes constava ...").
+- Quem escreve voz e experiência pessoal é ela. Não clonar a voz: gravar de novo é mais rápido e soa melhor.
